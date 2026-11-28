@@ -13,6 +13,7 @@
 - [x] 9. Flame scale retune to 0.9 — agent, 2026-11-28, status: DONE
 - [x] 10. G emblem moved down a tad — agent, 2026-11-28, status: DONE
 - [x] 11. Nav + footer links evenly spaced (space-evenly) — agent, 2026-11-28, status: DONE
+- [x] 12. Merge origin/master into feat/3d-galaxy-hybrid (branch wins, `-s ours`; site unchanged); add master-only SEO extras (site.webmanifest + favicons); manifest name "Fuego Reserve"; sitemap.xml preserved + valid — agent, 2026-11-28, status: DONE
 
 ### Sign-off
 
