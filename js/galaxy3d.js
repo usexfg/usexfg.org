@@ -811,7 +811,7 @@
   /* --- Hint chip + hold progress ring + tooltip --- */
   var hint = document.createElement('div');
   hint.className = 'galaxy-hint';
-  hint.textContent = 'Hold to enter the galaxy';
+  hint.textContent = 'Hold to enter';
   wrapper.appendChild(hint);
 
   var holdRing = document.createElement('div');

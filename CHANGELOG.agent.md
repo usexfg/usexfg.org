@@ -14,6 +14,7 @@
 - [x] 10. G emblem moved down a tad — agent, 2026-11-28, status: DONE
 - [x] 11. Nav + footer links evenly spaced (space-evenly) — agent, 2026-11-28, status: DONE
 - [x] 12. Merge origin/master into feat/3d-galaxy-hybrid (branch wins, `-s ours`; site unchanged); add master-only SEO extras (site.webmanifest + favicons); manifest name "Fuego Reserve"; sitemap.xml preserved + valid — agent, 2026-11-28, status: DONE
+- [x] 13. Title diamond-sparkle: new `diamond-sparkle-typography` skill; CS Slacker display font (`assets/fonts/CsSlackerStitchedRegularDemo-MAPAY.otf`, OFL→no; **CS Slacker is DEMO/personal-use-only — commercial license pending** from craftsupplyco); static `#diamond-sparkle-static` on titles, original white preserved, no gold, `mFadeUp` untouched, ΗΞΔŦ EB Garamond; galaxy hint "Hold to enter the galaxy"→"Hold to enter"; style v=47, galaxy3d v=36; dead fonts removed — agent, 2026-11-30, status: DONE
 
 ### Sign-off
 
