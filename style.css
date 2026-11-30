@@ -366,7 +366,9 @@ nav {
   display: flex;
   align-items: center;
   justify-content: space-evenly;
-  gap: 36px;
+  flex: 1 1 auto;
+  width: 100%;
+  gap: 0;
   font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.14em;
@@ -490,7 +492,7 @@ nav {
 
 .hero h1 {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 7vw, 6rem);
+  font-size: clamp(3rem, 3vw, 3rem);
   font-weight: 300;
   color: var(--flame-white);
   line-height: 1.0;
@@ -1428,9 +1430,6 @@ footer {
     padding: 140px 24px 80px;
   }
 
-  .hero h1 {
-    font-size: 2.8rem;
-  }
 
   .hero-stats {
     flex-wrap: wrap;
@@ -1502,9 +1501,6 @@ footer {
 }
 
 @media (max-width: 480px) {
-  .hero h1 {
-    font-size: 2.2rem;
-  }
 
   .hero-eyebrow::before,
   .hero-eyebrow::after {
@@ -2179,7 +2175,6 @@ body.galaxy-flight { overflow: hidden; }
 .eco-card h3,
 .rd-column h3,
 .stat-value,
-.marquee-line span,
 .nav-logo span,
 .gf-dossier.fuego .gf-dossier-name {
   /* original color preserved; not gold; not transparent; not recolored */
@@ -2187,8 +2182,12 @@ body.galaxy-flight { overflow: hidden; }
 }
 @media (max-width: 480px) {
   .hero h1, .section h2, .section h2.rd-section-headline, .pillar h3,
-  .fire-text, .eco-card h3, .rd-column h3, .stat-value, .marquee-line span,
+  .fire-text, .eco-card h3, .rd-column h3, .stat-value,
   .nav-logo span, .gf-dossier.fuego .gf-dossier-name {
     -webkit-text-stroke: 0.22px rgba(255,255,255,0.2);
   }
 }
+
+
+/* hero + masthead sizing */
+#why-title { font-size: clamp(3rem, 3vw, 3rem); }
