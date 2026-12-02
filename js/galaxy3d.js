@@ -690,7 +690,7 @@
         '<div class="gf-dossier-grid">' +
           '<div class="gf-dossier-row"><span class="gd-label">Network Type</span><span class="gd-val">—</span></div>' +
           '<div class="gf-dossier-row"><span class="gd-label">Status in deXFG</span><span class="gd-val">—</span></div>' +
-          '<div class="gf-dossier-row"><span class="gd-label">Inward Swap Privacy</span><span class="gd-val">—</span></div>' +
+          '<div class="gf-dossier-row"><span class="gd-label">Swap Privacy</span><span class="gd-val">—</span></div>' +
           '<div class="gf-dossier-row"><span class="gd-label">Gas Asset</span><span class="gd-val">—</span></div>' +
           '<div class="gf-dossier-row"><span class="gd-label">TVL</span><span class="gd-val">—</span></div>' +
           '<div class="gf-dossier-row"><span class="gd-label">Circulating Supply</span><span class="gd-val">—</span></div>' +
@@ -775,7 +775,7 @@
     dRows[0].val.classList.add('visible');
     dRows[1].val.classList.add('visible');
     dPrivacyAns = (DEXXFG_CHAINS && DEXXFG_CHAINS.swapPrivacy) ? DEXXFG_CHAINS.swapPrivacy(dStatsId) : 'Public';
-    if (dStatsId === 'fuego') dPrivacyAns = 'ALL';
+    if (dStatsId === 'fuego') dPrivacyAns = 'Private';
     dossierSet(2, dPrivacyAns);
     var isPrivate = dPrivacyAns === 'Private' || dStatsId === 'fuego';
     dRows[2].val.classList.toggle('private', isPrivate);
