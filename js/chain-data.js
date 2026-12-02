@@ -113,6 +113,7 @@
     return '$' + n.toFixed(2);
   }
   function fmtCount(n) {
+    if (n === '∞' || n === Infinity) return '∞';
     if (n == null || !isFinite(n)) return '—';
     if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
     if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';

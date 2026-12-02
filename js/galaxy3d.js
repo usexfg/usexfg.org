@@ -779,7 +779,6 @@
     dossierSet(2, dPrivacyAns);
     var isPrivate = dPrivacyAns === 'Private' || dStatsId === 'fuego';
     dRows[2].val.classList.toggle('private', isPrivate);
-    dRows[2].val.classList.toggle('gold-liquid', isPrivate);
     dRows[2].val.classList.add('visible');
     dRows[3].val.classList.add('visible');
     dossierSet(3, dossierStash[2]);
@@ -787,8 +786,11 @@
   }
   function applyStats(statsById) {
     if (!dStatsId || !statsById) return;
-    var s = statsById[dStatsId];
-    if (dStatsId === 'monero') { s.max = '∞'; }
+    var s = statsById[dStatsId] || null;
+    if (dStatsId === 'monero') {
+      if (!s) s = {};
+      s.max = '∞';
+    }
     if (dStatsId === 'fuego') {
       /* The Fuego Reserve is the native network of facilitation, not a
          supported listing — and its supply figures are the reserve's own. */
