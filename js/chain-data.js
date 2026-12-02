@@ -54,9 +54,39 @@
        excluded from the live stats and chain lists (its figures are the reserve's own). */
     fuego:     [null, 'Fuego Reserve', 'XFG', 'CryptoNote; Private Reserve', 'Sound Money Banking & Private Purchasing Power Chain']
   };
-  var STATUS = 'Supported in v11';
-  /* TON is NOT supported yet (Telegram-rooted L1, not in the v11 swap set). */
-  var UNSUPPORTED = { ton: true };
+  /* Statuses mirror the compiled daemon catalog + offer-relay gates:
+     /Users/aejt/xfgo/src/SwapDaemon/SwapPairCatalog.h (XFG_SWAP_PAIR_CATALOG)
+     and /Users/aejt/xfgo/src/CryptoNoteCore/SwapOfferRelay.h (isExecutablePair).
+     Supported in v11 = dedicated client registered + admitted to new offers.
+     Adapter only     = generic EVM adapter code, no per-chain config/HTLC registry yet.
+     Client incomplete= client class exists but is blocked from new offers/swaps.
+     Not supported    = staged stub, no client registered (TON is one of these). */
+  var STATUS_BY_ID = {
+    /* dedicated clients, executable (16) */
+    sol: 'Supported in v11', eth: 'Supported in v11', arb: 'Supported in v11',
+    base: 'Supported in v11', bnb: 'Supported in v11', matic: 'Supported in v11',
+    gleec: 'Supported in v11', robinhood: 'Supported in v11', avax: 'Supported in v11',
+    cro: 'Supported in v11', bob: 'Supported in v11', unichain: 'Supported in v11',
+    plasma: 'Supported in v11', pls: 'Supported in v11', monad: 'Supported in v11',
+    /* generic EVM adapter, needs runtime config + HTLC registry (17) */
+    linea: 'Adapter only', zksync: 'Adapter only', hyperevm: 'Adapter only',
+    ink: 'Adapter only', rootstock: 'Adapter only', gnosis: 'Adapter only',
+    flare: 'Adapter only', kaia: 'Adapter only', scroll: 'Adapter only',
+    abstract: 'Adapter only', plume: 'Adapter only', soneium: 'Adapter only',
+    doma: 'Adapter only', beam: 'Adapter only', moonriver: 'Adapter only',
+    peaq: 'Adapter only', sei: 'Adapter only',
+    /* UTXO/CryptoNote clients written but blocked from new swaps (9) */
+    btc: 'Client incomplete', ltc: 'Client incomplete', bch: 'Client incomplete',
+    doge: 'Client incomplete', dash: 'Client incomplete', zec: 'Client incomplete',
+    dcr: 'Client incomplete', kmd: 'Client incomplete', monero: 'Client incomplete',
+    /* staged, no client (4 — only TON listed on the site) */
+    ton: 'Not supported',
+    /* reserve / facilitator, not a swap pair */
+    fuego: 'Mothership'
+  };
+  function statusFor(id) {
+    return Object.prototype.hasOwnProperty.call(STATUS_BY_ID, id) ? STATUS_BY_ID[id] : 'Not supported';
+  }
   var CACHE_KEY = 'dexfg-stats-v1';
   var TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -161,7 +191,7 @@
     get: function (id) {
       var r = REGISTRY[id];
       if (!r) return null;
-      return { name: r[0] ? id : id, symbol: r[2], type: r[3], blurb: r[4], status: (UNSUPPORTED[id] ? 'Not supported' : STATUS) };
+      return { name: r[0] ? id : id, symbol: r[2], type: r[3], blurb: r[4], status: statusFor(id) };
     },
     info: function (id) { return REGISTRY[id]; },
     stats: fetchStats,

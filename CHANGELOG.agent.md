@@ -21,6 +21,7 @@
 - [x] 17. Diamond sparkle OFF on answers + parked-capital (page `filter:none` reset; stays on index); parked nav=index parity (8-link space-evenly/flex, logo-only, rm "Fuego Reserve", add R&D, drop GitHub; ΗΞΔŦ kept); parked font attrib -> "Oblata Display font by Astrid Schäfer"; style.css v=53 — agent, 2026-12-02, status: DONE
 - [x] 18. you-research agent-led fallback: rewrite all chain `blurb`s (unique, no deXFG mention, deXFG excluded); `Status in deXFG`→`Status in Fuego` + `.gd-val` resize (11px, wrap); `Swap Privacy` Public=white + Private=`#10b981` emerald; Monero max `∞` (`chain-data`/galaxy), Fuego circ `7,705,000`; stats TTL 10min→7d weekly (session cache) — agent, 2026-12-02, status: DONE
 - [x] 19. Per-chain honest status: default `Supported in v11`; **TON = `Not supported`** (Telegram-rooted, not in v11 set); removed false blanket "Supported network · arriving with v11" — agent, 2026-12-02, status: DONE
+- [x] 20. Checked ACTUAL deXFG code in `/Users/aejt/xfgo` (SwapPairCatalog.h X-macro + SwapOfferRelay.h isExecutablePair): replaced blanket status with code-backed per-chain statuses — 15 dedicated clients `Supported in v11` (+OP not listed on site), 17 generic EVM `Adapter only`, 9 UTXO/CryptoNote `Client incomplete` (incl Monero, BTC), TON `Not supported` (STAGED), Fuego `Mothership`; chain-data.js?v=11 — agent, 2026-12-02, status: DONE
 
 ### Sign-off
 
