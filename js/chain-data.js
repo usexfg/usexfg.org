@@ -54,7 +54,9 @@
        excluded from the live stats and chain lists (its figures are the reserve's own). */
     fuego:     [null, 'Fuego Reserve', 'XFG', 'CryptoNote; Private Reserve', 'Sound Money Banking & Private Purchasing Power Chain']
   };
-  var STATUS = 'Supported network · arriving with v11';
+  var STATUS = 'Supported in v11';
+  /* TON is NOT supported yet (Telegram-rooted L1, not in the v11 swap set). */
+  var UNSUPPORTED = { ton: true };
   var CACHE_KEY = 'dexfg-stats-v1';
   var TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -159,7 +161,7 @@
     get: function (id) {
       var r = REGISTRY[id];
       if (!r) return null;
-      return { name: r[0] ? id : id, symbol: r[2], type: r[3], blurb: r[4], status: STATUS };
+      return { name: r[0] ? id : id, symbol: r[2], type: r[3], blurb: r[4], status: (UNSUPPORTED[id] ? 'Not supported' : STATUS) };
     },
     info: function (id) { return REGISTRY[id]; },
     stats: fetchStats,
