@@ -689,7 +689,7 @@
         '<p class="gf-dossier-blurb"></p>' +
         '<div class="gf-dossier-grid">' +
           '<div class="gf-dossier-row"><span class="gd-label">Network Type</span><span class="gd-val">—</span></div>' +
-          '<div class="gf-dossier-row"><span class="gd-label">Status in deXFG</span><span class="gd-val">—</span></div>' +
+          '<div class="gf-dossier-row"><span class="gd-label">Status in Fuego</span><span class="gd-val">—</span></div>' +
           '<div class="gf-dossier-row"><span class="gd-label">Swap Privacy</span><span class="gd-val">—</span></div>' +
           '<div class="gf-dossier-row"><span class="gd-label">Gas Asset</span><span class="gd-val">—</span></div>' +
           '<div class="gf-dossier-row"><span class="gd-label">TVL</span><span class="gd-val">—</span></div>' +
@@ -788,11 +788,12 @@
   function applyStats(statsById) {
     if (!dStatsId || !statsById) return;
     var s = statsById[dStatsId];
+    if (dStatsId === 'monero') { s.max = '∞'; }
     if (dStatsId === 'fuego') {
       /* The Fuego Reserve is the native network of facilitation, not a
          supported listing — and its supply figures are the reserve's own. */
       dossierSet(1, 'Mothership');
-      dossierSet(5, '7,700,000');
+      dossierSet(5, '7,705,000');
       dossierSet(6, '8,000,008');
       if (s && s.tvl != null) { dossierSet(4, DEXXFG_CHAINS.fmtUsd(s.tvl)); revealRow(4); }
       revealRow(5);

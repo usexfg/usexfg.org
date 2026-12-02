@@ -2060,18 +2060,20 @@ body.galaxy-flight { overflow: hidden; }
 }
 .gd-val {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--flame-white);
   opacity: 0;
   transition: opacity 0.28s ease;
   text-align: right;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .gd-val.visible { opacity: 1; }
-.gd-val.private { color: var(--gold); }
+.gd-val.private { color: #10b981; }
 
 /* --- Fuego Reserve focus: the host network gets a letterhead --- */
 .gf-dossier-head {
