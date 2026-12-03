@@ -281,11 +281,9 @@ code {
   z-index: 2;
 }
 
-/* --- ΗΞΔŦ glyph rendering ---
-   Cormorant Garamond has no Greek Eta (Η) or Xi (Ξ), so the wordmark split
-   across two fonts. EB Garamond (same Garamond lineage) has all four glyphs. */
+/* --- ΗΞΔŦ glyph rendering --- */
 .heat-glyph {
-  font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-body);
   font-style: normal;
   font-weight: 500;
   font-size: 1.05em;
@@ -295,7 +293,7 @@ code {
 
 /* Nav ΗΞΔŦ link */
 .nav-links a.nav-heat {
-  font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-body);
   font-style: normal;
   font-weight: 500;
   font-size: 16px;
@@ -1540,7 +1538,7 @@ footer {
   .hero-stats {
     opacity: 0;
     transform: translateY(20px);
-    animation: mFadeUp 0.8s var(--ease-out) forwards;
+    animation: mFadeUp 8s var(--ease-out) forwards;
   }
 
   .hero-eyebrow  { animation-delay: 0.1s; }
