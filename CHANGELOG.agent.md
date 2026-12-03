@@ -24,6 +24,7 @@
 - [x] 20. Checked ACTUAL deXFG code in `/Users/aejt/xfgo` (SwapPairCatalog.h X-macro + SwapOfferRelay.h isExecutablePair): replaced blanket status with code-backed per-chain statuses — 15 dedicated clients `Supported in v11` (+OP not listed on site), 17 generic EVM `Adapter only`, 9 UTXO/CryptoNote `Client incomplete` (incl Monero, BTC), TON `Not supported` (STAGED), Fuego `Mothership`; chain-data.js?v=11 — agent, 2026-12-02, status: DONE
 - [x] 21. Fix Monero dossier: `swapPrivacy` shows **Private** (emerald), `max supply` shows **∞**; `fmtCount` handles `∞`; `applyStats` guards missing stats + forces monero max; removed wrong `gold-liquid` from privacy row; cache bump `chain-data.js?v=12`, `galaxy3d.js?v=39` — agent, 2026-12-02, status: DONE
 - [x] 22. ΗΞΔŦ glyphs use body font (`var(--font-body)`) instead of EB Garamond; hero `mFadeUp` 0.8s→8s; answers+parked headings given tiny money-green tinge `#dcfcf0`; `style.css?v=56` — agent, 2026-12-03, status: DONE
+- [x] 23. Network status audit: replace jargon labels with user-clear `Available`/`Coming soon`/`Reserve` (per xfgo catalog+isExecutablePair); Mothership→Reserve in dossier; plasma cg id added; robinhood/gleec descriptions clarified; TVL weekly TTL 7d confirmed; cache bump chain-data.js?v=13 galaxy3d.js?v=40 — agent, 2026-12-03, status: DONE
 
 ### Sign-off
 

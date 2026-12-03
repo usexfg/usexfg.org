@@ -25,11 +25,11 @@
     cro:        ['cronos', 'Cronos', 'CRO', 'EVM L1', 'Cronos is an EVM-compatible L1. CRO gas and a trading-focused ecosystem.'],
     kmd:        ['komodo', 'Komodo', 'KMD', 'Proof-of-work Multichain', 'Komodo is a proof-of-work multichain platform. Atomic-swap heritage in its design.'],
     dcr:        ['decred', null, 'DCR', 'Proof-of-work / Proof-of-stake Hybrid', 'Decred is a PoW/PoS hybrid. Treasury-governed and on-chain governance.'],
-    gleec:      [null, null, 'GLEEC', 'EVM Ecosystem', 'GLEEC is a small-cap EVM ecosystem network. Listed for cross-chain settlement.'],
-    robinhood:  [null, null, '—', 'Listed Network', 'Robinhood is a custodial-adjacent listing route. No native gas asset.'],
+    gleec:      [null, null, 'GLEEC', 'Digital asset ecosystem', 'GLEEC is a digital asset ecosystem and exchange token; chain-level supply/TVL data may be limited.'],
+    robinhood:  [null, null, '—', 'Listing route', 'Robinhood-listed asset route; not a native blockchain. Supply/TVL not applicable.'],
     bob:        [null, 'BOB', 'ETH', 'Ethereum L2 (ZK Rollup)', 'BOB is a ZK rollup on Ethereum. Secured by Bitcoin, with EVM contracts and ETH gas.'],
     unichain:   [null, 'Unichain', 'ETH', 'Ethereum L2 (OP Stack)', 'Unichain is Uniswap’s OP-stack L2. Swap-native liquidity and ETH gas.'],
-    plasma:     [null, 'Plasma', '—', 'Stablecoin-focused L1', 'Plasma is a stablecoin-focused L1. Built around payments and stable transfers.'],
+    plasma:     ['plasma', 'Plasma', 'XPL', 'Stablecoin L1', 'Plasma is a Layer 1 blockchain focused on stablecoin payments, with gasless USDT transfers and EVM compatibility.'],
     pls:        ['pulsechain', null, 'PLS', 'Proof-of-stake L1', 'PulseChain is a proof-of-stake L1 fork of Ethereum. Lower fees and its own token PLS.'],
     monad:      ['monad', 'Monad', 'MON', 'Parallel EVM L1', 'Monad is a parallel-execution EVM L1. High throughput with EVM compatibility.'],
     linea:      ['linea', 'Linea', 'ETH', 'Ethereum L2 (zkEVM)', 'Linea is Consensys’ zkEVM L2. Validity-proof settlement and ETH gas.'],
@@ -54,35 +54,23 @@
        excluded from the live stats and chain lists (its figures are the reserve's own). */
     fuego:     [null, 'Fuego Reserve', 'XFG', 'CryptoNote; Private Reserve', 'Sound Money Banking & Private Purchasing Power Chain']
   };
-  /* Statuses mirror the compiled daemon catalog + offer-relay gates:
-     /Users/aejt/xfgo/src/SwapDaemon/SwapPairCatalog.h (XFG_SWAP_PAIR_CATALOG)
-     and /Users/aejt/xfgo/src/CryptoNoteCore/SwapOfferRelay.h (isExecutablePair).
-     Supported in v11 = dedicated client registered + admitted to new offers.
-     Adapter only     = generic EVM adapter code, no per-chain config/HTLC registry yet.
-     Client incomplete= client class exists but is blocked from new offers/swaps.
-     Not supported    = staged stub, no client registered (TON is one of these). */
+  /* Statuses mirror the compiled daemon catalog + offer-relay gates (see /Users/aejt/xfgo). */
   var STATUS_BY_ID = {
-    /* dedicated clients, executable (16) */
-    sol: 'Supported in v11', eth: 'Supported in v11', arb: 'Supported in v11',
-    base: 'Supported in v11', bnb: 'Supported in v11', matic: 'Supported in v11',
-    gleec: 'Supported in v11', robinhood: 'Supported in v11', avax: 'Supported in v11',
-    cro: 'Supported in v11', bob: 'Supported in v11', unichain: 'Supported in v11',
-    plasma: 'Supported in v11', pls: 'Supported in v11', monad: 'Supported in v11',
-    /* generic EVM adapter, needs runtime config + HTLC registry (17) */
-    linea: 'Adapter only', zksync: 'Adapter only', hyperevm: 'Adapter only',
-    ink: 'Adapter only', rootstock: 'Adapter only', gnosis: 'Adapter only',
-    flare: 'Adapter only', kaia: 'Adapter only', scroll: 'Adapter only',
-    abstract: 'Adapter only', plume: 'Adapter only', soneium: 'Adapter only',
-    doma: 'Adapter only', beam: 'Adapter only', moonriver: 'Adapter only',
-    peaq: 'Adapter only', sei: 'Adapter only',
-    /* UTXO/CryptoNote clients written but blocked from new swaps (9) */
-    btc: 'Client incomplete', ltc: 'Client incomplete', bch: 'Client incomplete',
-    doge: 'Client incomplete', dash: 'Client incomplete', zec: 'Client incomplete',
-    dcr: 'Client incomplete', kmd: 'Client incomplete', monero: 'Client incomplete',
-    /* staged, no client (4 — only TON listed on the site) */
-    ton: 'Not supported',
-    /* reserve / facilitator, not a swap pair */
-    fuego: 'Mothership'
+    sol: 'Available', eth: 'Available', arb: 'Available', base: 'Available',
+    bnb: 'Available', matic: 'Available', gleec: 'Available', robinhood: 'Available',
+    avax: 'Available', cro: 'Available', bob: 'Available', unichain: 'Available',
+    plasma: 'Available', pls: 'Available', monad: 'Available',
+    linea: 'Coming soon', zksync: 'Coming soon', hyperevm: 'Coming soon',
+    ink: 'Coming soon', rootstock: 'Coming soon', gnosis: 'Coming soon',
+    flare: 'Coming soon', kaia: 'Coming soon', scroll: 'Coming soon',
+    abstract: 'Coming soon', plume: 'Coming soon', soneium: 'Coming soon',
+    doma: 'Coming soon', beam: 'Coming soon', moonriver: 'Coming soon',
+    peaq: 'Coming soon', sei: 'Coming soon',
+    btc: 'Coming soon', ltc: 'Coming soon', bch: 'Coming soon',
+    doge: 'Coming soon', dash: 'Coming soon', zec: 'Coming soon',
+    dcr: 'Coming soon', kmd: 'Coming soon', monero: 'Coming soon',
+    ton: 'Coming soon',
+    fuego: 'Reserve'
   };
   function statusFor(id) {
     return Object.prototype.hasOwnProperty.call(STATUS_BY_ID, id) ? STATUS_BY_ID[id] : 'Not supported';
