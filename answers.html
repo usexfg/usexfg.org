@@ -25,7 +25,7 @@
       :root{--font-display:'Oblata Display','Cormorant Garamond','Georgia',serif;}
       
       .hero h1,.section h2,.section h2.rd-section-headline,.pillar h3,.fire-text,.eco-card h3,.rd-column h3,.stat-value,.nav-logo span,.gf-dossier.fuego .gf-dossier-name,.pc-intro h1,.pc-rule h2 { filter: none !important; }
-      .hero h1,.section h2,.section h2.rd-section-headline,.pillar h3,.eco-card h3,.rd-column h3,.pc-intro h1,.pc-rule h2, h1, h2, h3 { color: #dcfcf0 !important; }
+      .hero h1,.section h2,.section h2.rd-section-headline,.pillar h3,.eco-card h3,.rd-column h3,.pc-intro h1,.pc-rule h2, h1, h2, h3 { color: #edfdf5 !important; }
     </style>
 
     <link rel="stylesheet" href="assets/css/answers.css" />
@@ -68,14 +68,6 @@
             },
             {
               "@type": "Question",
-              "name": "Is XFG premined, or sold through an ICO?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Neither. The network launched publicly Jan 2018 with proof of work from block zero, with no ICO, zero premine, and zero developer tax. Every XFG in circulation was mined into existence, and no allocation was reserved to distribute to anyone."
-              }
-            },
-            {
-              "@type": "Question",
               "name": "What is ΗΞΔŦ, and how do you get it?",
               "acceptedAnswer": {
                 "@type": "Answer",
@@ -103,7 +95,7 @@
               "name": "What is Aunt PoL?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Aunt PoL is the protocol's own liquidity position in the Hearth pool. A 1% premium is withheld from each HEAT mint, paired with the HEAT it buys, and added to the Hearth pool as a protocol-owned position. It is bounded, uncallable, and visible on chain — no one can withdraw it for free, and its share of the pool is capped by protocol rules."
+                "text": "Aunt PoL is the protocol's own liquidity position in the Hearth pool. A 1% premium is withheld from each ΗΞΔŦ mint, paired with the ΗΞΔŦ it buys, and added to the Hearth pool as a protocol-owned position. It is bounded, uncallable, and visible on chain — no one can withdraw it for free, and its share of the pool is capped by protocol rules."
               }
             },
             {
@@ -111,7 +103,15 @@
               "name": "What privacy does XFG actually provide?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Three layers. Ring signatures mix each transaction with a changing set of decoys, between 8 and 32. Stealth one-time sub-addresses mean every payment arrives at a fresh address, so receivers cannot be linked. Dandelion++ obscures the originating IP address at the network layer, and the network carries pluggable privacy transports. Amounts are public for user-level audibility of supply at all times — a deliberate decision weighed purposely in favor of supply precision, which in turn provides sound money with maximum assurance."
+                "text": "Three layers. Ring signatures mix each transaction with a changing set of decoys, between 8 and 32. Stealth one-time sub-addresses mean every payment arrives at a fresh address, so receivers cannot be linked. Dandelion++ obscures the originating IP address at the network layer, and the network carries pluggable privacy transports."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why are amounts public?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Amounts are public for user-level audibility of supply at all times — a deliberate decision weighed purposely in favor of supply precision, which in turn provides sound money with maximum assurance. Fuego hides who sends and who receives, but keeps amounts visible so anyone can verify the supply."
               }
             }
           ]
@@ -178,15 +178,6 @@
           </p>
         </section>
 
-        <section id="premine-or-ico">
-          <h2>Is XFG premined, or sold through an ICO?</h2>
-          <p>
-            Neither. The network launched publicly Jan 2018 with proof of work from block zero, with
-            zero premine and no ICO or development tax. Every XFG in circulation was mined into
-            existence, and no allocation was reserved to distribute to anyone.
-          </p>
-        </section>
-
                 <section id="heat">
           <h2>What is ΗΞΔŦ, and how do you get it?</h2>
           <p>
@@ -224,7 +215,7 @@
           <h2>What is Aunt PoL?</h2>
           <p>
             Aunt PoL is the protocol's own liquidity position in the Hearth pool. A 1% premium
-            is withheld from each HEAT mint, paired with the HEAT it buys, and added to the
+            is withheld from each ΗΞΔŦ mint, paired with the ΗΞΔŦ it buys, and added to the
             Hearth pool as a protocol-owned position. It is bounded, uncallable, and visible on
             chain — no one can withdraw it for free, and its share of the pool is capped by
             protocol rules.
@@ -238,9 +229,17 @@
             between 8 and 32. Stealth one-time sub-addresses allow every payment to arrive at a
             fresh address, so receivers cannot be linked. Dandelion++ obscures the originating
             IP address at the network layer, and the network carries pluggable privacy
-            transports. Amounts are public for user-level audibility of supply at all times —
-            a deliberate decision weighed purposely in favor of supply precision, which in turn
-            provides sound money with maximum assurance.
+            transports.
+          </p>
+        </section>
+
+        <section id="privacy-vs-assurance">
+          <h2>Why are amounts public?</h2>
+          <p>
+            Amounts are public for user-level audibility of supply at all times — a deliberate
+            decision weighed purposely in favor of supply precision, which in turn provides sound
+            money with maximum assurance. Fuego hides who sends and who receives, but keeps
+            amounts visible so anyone can verify the supply.
           </p>
         </section>
 
@@ -251,7 +250,7 @@
             <li><span>Releases</span><a href="https://github.com/usexfg/fuego-suite/releases" target="_blank" rel="noopener">github.com/usexfg/fuego-suite/releases</a></li>
             <li><span>Chain explorer</span><a href="http://explorer.usexfg.org/" target="_blank" rel="noopener">explorer.usexfg.org</a></li>
             <li><span>Full specifications</span><a href="index.html#specs">usexfg.org/#specs</a></li>
-            <li><span>HEAT and parked XFG</span><a href="parked-capital.html">Parked Capital</a></li>
+            <li><span>ΗΞΔŦ and parked XFG</span><a href="parked-capital.html">Parked Capital</a></li>
           </ul>
         </section>
 
