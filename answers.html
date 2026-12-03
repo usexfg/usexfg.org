@@ -76,14 +76,6 @@
             },
             {
               "@type": "Question",
-              "name": "What privacy does XFG actually provide?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Three layers. Ring signatures mix each transaction with a changing set of decoys, between 8 and 32. Stealth one-time sub-addresses mean every payment arrives at a fresh address, so receivers cannot be linked. Dandelion++ obscures the originating IP address at the network layer, and the network carries pluggable privacy transports."
-              }
-            },
-            {
-              "@type": "Question",
               "name": "What is ΗΞΔŦ, and how do you get it?",
               "acceptedAnswer": {
                 "@type": "Answer",
@@ -108,10 +100,18 @@
             },
             {
               "@type": "Question",
-              "name": "Is Fuego audited?",
+              "name": "What is Aunt PoL?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Fuego makes no audit claim, and this site does not make one on its behalf. The verification path is the source: the protocol, the wallet, and the parameters listed here are public, and each one can be checked against the implementation. Read the code, then decide."
+                "text": "Aunt PoL is the protocol's own liquidity position in the Hearth pool. A 1% premium is withheld from each HEAT mint, paired with the HEAT it buys, and added to the Hearth pool as a protocol-owned position. It is bounded, uncallable, and visible on chain — no one can withdraw it for free, and its share of the pool is capped by protocol rules."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What privacy does XFG actually provide?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Three layers. Ring signatures mix each transaction with a changing set of decoys, between 8 and 32. Stealth one-time sub-addresses mean every payment arrives at a fresh address, so receivers cannot be linked. Dandelion++ obscures the originating IP address at the network layer, and the network carries pluggable privacy transports. Amounts are public for user-level audibility of supply at all times — a deliberate decision weighed purposely in favor of supply precision, which in turn provides sound money with maximum assurance."
               }
             }
           ]
@@ -187,18 +187,7 @@
           </p>
         </section>
 
-        <section id="privacy">
-          <h2>What privacy does XFG actually provide?</h2>
-          <p>
-            Three layers. Ring signatures mix each transaction with a changing set of decoys,
-            between 8 and 32. Stealth one-time sub-addresses allow every payment to arrive at a
-            fresh address, so receivers cannot be linked. Dandelion++ obscures the originating
-            IP address at the network layer, and the network carries pluggable privacy
-            transports.
-          </p>
-        </section>
-
-        <section id="heat">
+                <section id="heat">
           <h2>What is ΗΞΔŦ, and how do you get it?</h2>
           <p>
             ΗΞΔŦ is an XFG-coloured flatcoin that tracks the Fuego Cost Index, a price index
@@ -231,13 +220,27 @@
           </p>
         </section>
 
-        <section id="audit">
-          <h2>Is Fuego audited?</h2>
+                <section id="aunt-pol">
+          <h2>What is Aunt PoL?</h2>
           <p>
-            Fuego makes no audit claim, and this site does not make one on its behalf. The
-            verification path is the source: the protocol, the wallet, and the parameters listed
-            here are public, and each one can be checked against the implementation. Read the
-            code, then decide.
+            Aunt PoL is the protocol's own liquidity position in the Hearth pool. A 1% premium
+            is withheld from each HEAT mint, paired with the HEAT it buys, and added to the
+            Hearth pool as a protocol-owned position. It is bounded, uncallable, and visible on
+            chain — no one can withdraw it for free, and its share of the pool is capped by
+            protocol rules.
+          </p>
+        </section>
+
+        <section id="privacy">
+          <h2>What privacy does XFG actually provide?</h2>
+          <p>
+            Three layers. Ring signatures mix each transaction with a changing set of decoys,
+            between 8 and 32. Stealth one-time sub-addresses allow every payment to arrive at a
+            fresh address, so receivers cannot be linked. Dandelion++ obscures the originating
+            IP address at the network layer, and the network carries pluggable privacy
+            transports. Amounts are public for user-level audibility of supply at all times —
+            a deliberate decision weighed purposely in favor of supply precision, which in turn
+            provides sound money with maximum assurance.
           </p>
         </section>
 

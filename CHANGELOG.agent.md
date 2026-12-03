@@ -25,6 +25,7 @@
 - [x] 21. Fix Monero dossier: `swapPrivacy` shows **Private** (emerald), `max supply` shows **∞**; `fmtCount` handles `∞`; `applyStats` guards missing stats + forces monero max; removed wrong `gold-liquid` from privacy row; cache bump `chain-data.js?v=12`, `galaxy3d.js?v=39` — agent, 2026-12-02, status: DONE
 - [x] 22. ΗΞΔŦ glyphs use body font (`var(--font-body)`) instead of EB Garamond; hero `mFadeUp` 0.8s→8s; answers+parked headings given tiny money-green tinge `#dcfcf0`; `style.css?v=56` — agent, 2026-12-03, status: DONE
 - [x] 23. Network status audit: replace jargon labels with user-clear `Available`/`Coming soon`/`Reserve` (per xfgo catalog+isExecutablePair); Mothership→Reserve in dossier; plasma cg id added; robinhood/gleec descriptions clarified; TVL weekly TTL 7d confirmed; cache bump chain-data.js?v=13 galaxy3d.js?v=40 — agent, 2026-12-03, status: DONE
+- [x] 24. Answers reorder: replaced "Is Fuego audited?" with "What is Aunt PoL?" (next-to-last) and moved XFG privacy to final; added amounts-public/supply-audibility note to privacy answer; JSON-LD updated — agent, 2026-12-03, status: DONE
 
 ### Sign-off
 
