@@ -27,6 +27,7 @@
 - [x] 23. Network status audit: replace jargon labels with user-clear `Available`/`Coming soon`/`Reserve` (per xfgo catalog+isExecutablePair); Mothership→Reserve in dossier; plasma cg id added; robinhood/gleec descriptions clarified; TVL weekly TTL 7d confirmed; cache bump chain-data.js?v=13 galaxy3d.js?v=40 — agent, 2026-12-03, status: DONE
 - [x] 24. Answers reorder: replaced "Is Fuego audited?" with "What is Aunt PoL?" (next-to-last) and moved XFG privacy to final; added amounts-public/supply-audibility note to privacy answer; JSON-LD updated — agent, 2026-12-03, status: DONE
 - [x] 25. Answers: removed premine/ICO question; moved "amounts public / supply audibility" from privacy into its own final question "Why are amounts public?"; replaced visible HEAT/Heat with ΗΞΔŦ glyph across site copy (code identifiers/anchors preserved); added AGENTS.md brand rule; softened answers/parked heading tinge to #edfdf5 — agent, 2026-12-03, status: DONE
+- [x] 26. Fix robinhood/gleec registry: Robinhood Chain is EVM L2 (Arbitrum Orbit, chain 4663, ETH gas) per xfgo catalog, not "listing route"; Gleec described as EVM L1 (chain 69, GLEEC gas); cache bump chain-data.js?v=14 — agent, 2026-12-03, status: DONE
 
 ### Sign-off
 
