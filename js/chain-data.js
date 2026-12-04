@@ -25,7 +25,7 @@
     cro:        ['cronos', 'Cronos', 'CRO', 'EVM L1', 'Cronos is an EVM-compatible L1. CRO gas and a trading-focused ecosystem.'],
     kmd:        ['komodo', 'Komodo', 'KMD', 'Proof-of-work Multichain', 'Komodo is a proof-of-work multichain platform. Atomic-swap heritage in its design.'],
     dcr:        ['decred', null, 'DCR', 'Proof-of-work / Proof-of-stake Hybrid', 'Decred is a PoW/PoS hybrid. Treasury-governed and on-chain governance.'],
-    gleec:      [null, 'Gleec', 'GLEEC', 'EVM L1', 'Gleec is an EVM-compatible blockchain (chain ID 69) with GLEEC as native gas, supporting the Gleec crypto exchange and payments ecosystem.'],
+    gleec:      [null, 'Gleec', 'GLEEC', 'EVM L1', 'Gleec is an EVM-compatible blockchain with GLEEC as native gas, supporting the Gleec crypto exchange and payments ecosystem.'],
     robinhood:  [null, 'Robinhood Chain', 'ETH', 'Ethereum L2 (Arbitrum Orbit)', 'Robinhood Chain is an EVM-compatible Ethereum L2 built on Arbitrum Orbit, designed for low-cost on-chain asset trading.'],
     bob:        [null, 'BOB', 'ETH', 'Ethereum L2 (ZK Rollup)', 'BOB is a ZK rollup on Ethereum. Secured by Bitcoin, with EVM contracts and ETH gas.'],
     unichain:   [null, 'Unichain', 'ETH', 'Ethereum L2 (OP Stack)', 'Unichain is Uniswap’s OP-stack L2. Swap-native liquidity and ETH gas.'],

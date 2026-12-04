@@ -29,6 +29,7 @@
 - [x] 25. Answers: removed premine/ICO question; moved "amounts public / supply audibility" from privacy into its own final question "Why are amounts public?"; replaced visible HEAT/Heat with ΗΞΔŦ glyph across site copy (code identifiers/anchors preserved); added AGENTS.md brand rule; softened answers/parked heading tinge to #edfdf5 — agent, 2026-12-03, status: DONE
 - [x] 26. Fix robinhood/gleec registry: Robinhood Chain is EVM L2 (Arbitrum Orbit, chain 4663, ETH gas) per xfgo catalog, not "listing route"; Gleec described as EVM L1 (chain 69, GLEEC gas); cache bump chain-data.js?v=14 — agent, 2026-12-03, status: DONE
 - [x] 27. Gleec description updated to reflect crypto exchange/payments ecosystem (gleec.com) while keeping chain facts (EVM chain 69, GLEEC gas); cache bump chain-data.js?v=15 — agent, 2026-12-03, status: DONE
+- [x] 28. Gleec description: removed chain ID from user-facing blurb — agent, 2026-12-03, status: DONE
 
 ### Sign-off
 
