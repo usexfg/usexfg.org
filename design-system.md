@@ -71,14 +71,14 @@ Rules:
 
 ## 3. Typography
 
-Three families, one job each.
+Three families, one job each, plus a four-glyph subset for the wordmark.
 
 | Family | Role | Loaded weights |
 |---|---|---|
 | Cormorant Garamond | display, headings, large numbers | 300, 400, 600 + 300/400 italic |
 | Golos Text | body, UI copy, table labels | 400, 500, 600 |
 | IBM Plex Mono | machine voice: specs, ports, status, labels, code | 400, 500 |
-| EB Garamond | ΗΞΔŦ glyphs only (Cormorant has no Ξ or Η) | 400, 500 |
+| IBM Plex Sans | ΗΞΔŦ glyphs only, as a four-glyph `text=` subset — no other face here draws Η, Ξ or Δ | 500 |
 
 Mono means **a value a machine produced or checks**: ports, supply, addresses,
 file paths, state tags, the specs ledger's right column. It does not mean
@@ -184,7 +184,7 @@ the scroll container differently.
 | State tag | `.status-tag` | "Arriving with v11" — the only bordered tag, because it marks unreleased work |
 | Specs ledger | `.specs-table` | no card, 1px gold-tinted rules, mono right column |
 | Quiet link | `.inline-link` | 12px mono uppercase, gold, hairline underline |
-| HEAT wordmark | `.heat-glyph` | EB Garamond 500, gold, 1.05em |
+| HEAT wordmark | `.heat-glyph` | IBM Plex Sans 500, gold, 1.05em |
 | Galaxy | `#xfg-galaxy` | self-contained 3D scene; own HUD, own palette values, gold-dim labels |
 
 Pillars, wallet cards, eco cards, and R&D columns are the four content shapes.
@@ -236,9 +236,10 @@ Every page ships the same seven things. Divergence here is the bug that reads
 as "generated", because it is the chrome a reader sees first.
 
 1. `<body class="chiaroscuro">` — the house light.
-2. `style.css?v=38` on all four pages, one version number, bumped together.
-3. Fonts: the same Google Fonts request (Cormorant + EB Garamond + IBM Plex Mono
-   + Golos). A page that drops EB Garamond breaks the ΗΞΔŦ glyph.
+2. `style.css?v=39` on all four pages, one version number, bumped together.
+3. Fonts: the same Google Fonts request (Cormorant + IBM Plex Mono + Golos),
+   plus a second request for the four-glyph IBM Plex Sans subset. A page that
+   drops the subset breaks the ΗΞΔŦ glyph.
 4. Nav: identical eight items in identical order —
    Reserve · Vault · Exchange · Accrual · Specs · Answers · R&D · ΗΞΔŦ.
    Interior pages prefix section links with `index.html#`. The nav and the
@@ -250,7 +251,7 @@ as "generated", because it is the chrome a reader sees first.
    external links spread evenly across the row —
    GitHub · Discord · Explorer · Bitcointalk · 𝕏 · Answers · Docs · ΗΞΔŦ, with
    ΗΞΔŦ last, as in the nav — and `₲ 8,000,008` in mono. Both rows give the
-   ΗΞΔŦ link EB Garamond at `--gold-dim`; only the nav sets its own size.
+   ΗΞΔŦ link the one glyph face at `--gold-dim`; only the nav sets its own size.
 6. Skip link as the first focusable element, pointing at `#main-content`.
 7. `<meta name="viewport">`, favicons, canonical, and `theme-color: #0A0A0A`.
 
@@ -329,9 +330,10 @@ Fixes applied to the build (the "generated" tells, not the art direction):
 | Second palette (`#A8A080`, `#E4E0D8`, `#6F6B60`, four greys) layered as `.chiaroscuro` overrides | Folded into tokens; the class now holds only structural overrides |
 | Label gold at 5.6:1 under 10px caps | `--gold-dim` → `#A8A080`, 7.4:1 |
 | `#3D3D3D`-level footer text and 300-weight body | Three-level text ramp, minimum weight 400 |
-| `style.css?v=24` on two pages, `?v=33` on the third | All four pages at `?v=38` |
+| `style.css?v=24` on two pages, `?v=33` on the third | All four pages at `?v=39` |
 | Dead rules (`.spec-val`, `.swap-pairs`, `.swap-steps`, `.ef-arrow`), duplicated `.heat-title-svg`, `.nav-links a`, `.footer-links a` | Removed |
-| The footer's ΗΞΔŦ link carried `class="nav-heat"` with no rule matching it, so it rendered as a grey mono item beside seven like it | `.nav-heat` covers both rows: EB Garamond and `--gold-dim`, with the 16px size scoped to the nav |
+| The footer's ΗΞΔŦ link carried `class="nav-heat"` with no rule matching it, so it rendered as a grey mono item beside seven like it | `.nav-heat` covers both rows: the glyph face and `--gold-dim`, with the 16px size scoped to the nav |
+| ΗΞΔŦ was set in EB Garamond, a face used nowhere else on a page, and the answers page had lost the link entirely | One glyph face on every ΗΞΔŦ — IBM Plex Sans 500 from a four-glyph subset — and the eight-item nav restored on all three pages |
 | `.footer-links a` split across two rules; the nav kept the wordmark's 48px left offset after the wordmark was gone | One `.footer-links a` rule; offset dropped so `space-evenly` centres the eight items |
 | Footer listed ΗΞΔŦ second while the nav ends on it | ΗΞΔŦ last in both rows |
 | The footer cropped the mark to a circle at 50% while the nav showed it square and solid; the footer's Answers link was root-absolute (`/answers.html`) where the nav's is relative | Both rows show the same mark; every Answers link is relative |

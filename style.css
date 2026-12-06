@@ -209,10 +209,12 @@ code {
 }
 
 /* --- ΗΞΔŦ glyph rendering ---
-   Cormorant Garamond has no Greek Eta (Η) or Xi (Ξ), so the wordmark split
-   across two fonts. EB Garamond (same Garamond lineage) has all four glyphs. */
+   Cormorant Garamond has no Greek Eta (Η), Xi (Ξ) or Delta (Δ); Golos Text has
+   none of the three; IBM Plex Mono carries Ŧ but not the Greek capitals. The
+   wordmark is set in IBM Plex Sans 500, requested as a four-glyph subset so the
+   face costs one small file, and used by every ΗΞΔŦ on the site. */
 .heat-glyph {
-  font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-style: normal;
   font-weight: 500;
   font-size: 1.05em;
@@ -224,7 +226,7 @@ code {
    inherited unless the nav sets its own. */
 .nav-links a.nav-heat,
 .footer-links a.nav-heat {
-  font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
   font-style: normal;
   font-weight: 500;
   color: var(--gold-dim);
