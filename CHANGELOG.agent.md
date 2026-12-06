@@ -30,6 +30,7 @@
 - [x] 26. Fix robinhood/gleec registry: Robinhood Chain is EVM L2 (Arbitrum Orbit, chain 4663, ETH gas) per xfgo catalog, not "listing route"; Gleec described as EVM L1 (chain 69, GLEEC gas); cache bump chain-data.js?v=14 — agent, 2026-12-03, status: DONE
 - [x] 27. Gleec description updated to reflect crypto exchange/payments ecosystem (gleec.com) while keeping chain facts (EVM chain 69, GLEEC gas); cache bump chain-data.js?v=15 — agent, 2026-12-03, status: DONE
 - [x] 28. Gleec description: removed chain ID from user-facing blurb — agent, 2026-12-03, status: DONE
+- [x] 29. Statuses: ACTIVE+executable -> `Coming in v11`; GATED/ADAPTER/STAGED/blocked -> `Coming in v12` (per SwapPairCatalog.h + isExecutablePair); Fuego -> `Mothership` (not Reserve); removed false "Drag to fly" -> "Drag to look around"; cache bump chain-data.js?v=17 galaxy3d.js?v=41 — agent, 2026-12-05, status: DONE
 
 ### Sign-off
 

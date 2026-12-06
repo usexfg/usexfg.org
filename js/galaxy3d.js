@@ -702,7 +702,7 @@
       '<div class="gf-title"><span class="gf-eyebrow">deXFG — Private Exchange</span></div>' +
       '<button class="gf-close" type="button" aria-label="Collapse galaxy overview">Collapse</button>' +
       '<button class="gf-overview" type="button">Overview</button>' +
-      '<div class="gf-hint">Drag to fly &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Select a planet</div>' +
+      '<div class="gf-hint">Drag to look around &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Select a planet</div>' +
     '</div>';
   document.body.appendChild(overlay);
   var stage = overlay.querySelector('.gf-stage');
@@ -771,7 +771,7 @@
     dPrintLen = 0; dNameDone = false; dRowsIn = 0; dInAt = 0;
     var info = dossierStaticInfo(mesh);
     dossierStash = [info.type, info.status, info.symbol];
-    if (dStatsId === 'fuego') dossierStash[1] = 'Reserve';
+    if (dStatsId === 'fuego') dossierStash[1] = 'Mothership';
     dRows[0].val.classList.add('visible');
     dRows[1].val.classList.add('visible');
     dPrivacyAns = (DEXXFG_CHAINS && DEXXFG_CHAINS.swapPrivacy) ? DEXXFG_CHAINS.swapPrivacy(dStatsId) : 'Public';
@@ -794,7 +794,7 @@
     if (dStatsId === 'fuego') {
       /* The Fuego Reserve is the native network of facilitation, not a
          supported listing — and its supply figures are the reserve's own. */
-      dossierSet(1, 'Reserve');
+      dossierSet(1, 'Mothership');
       dossierSet(5, '7,705,000');
       dossierSet(6, '8,000,008');
       if (s && s.tvl != null) { dossierSet(4, DEXXFG_CHAINS.fmtUsd(s.tvl)); revealRow(4); }

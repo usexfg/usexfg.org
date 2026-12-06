@@ -55,22 +55,29 @@
     fuego:     [null, 'Fuego Reserve', 'XFG', 'CryptoNote; Private Reserve', 'Sound Money Banking & Private Purchasing Power Chain']
   };
   /* Statuses mirror the compiled daemon catalog + offer-relay gates (see /Users/aejt/xfgo). */
+  /* Statuses mirror the compiled daemon catalog in
+     /Users/aejt/xfgo/src/SwapDaemon/SwapPairCatalog.h and offer-relay gates in
+     /Users/aejt/xfgo/src/CryptoNoteCore/SwapOfferRelay.h (isExecutablePair).
+     ACTIVE + executable -> Coming in v11
+     GATED / ADAPTER / STAGED / blocked UTXO clients -> Coming in v12
+     Fuego is the reserve/facilitator, not a swap pair -> Mothership */
   var STATUS_BY_ID = {
-    sol: 'Available', eth: 'Available', arb: 'Available', base: 'Available',
-    bnb: 'Available', matic: 'Available', gleec: 'Available', robinhood: 'Available',
-    avax: 'Available', cro: 'Available', bob: 'Available', unichain: 'Available',
-    plasma: 'Available', pls: 'Available', monad: 'Available',
-    linea: 'Coming soon', zksync: 'Coming soon', hyperevm: 'Coming soon',
-    ink: 'Coming soon', rootstock: 'Coming soon', gnosis: 'Coming soon',
-    flare: 'Coming soon', kaia: 'Coming soon', scroll: 'Coming soon',
-    abstract: 'Coming soon', plume: 'Coming soon', soneium: 'Coming soon',
-    doma: 'Coming soon', beam: 'Coming soon', moonriver: 'Coming soon',
-    peaq: 'Coming soon', sei: 'Coming soon',
-    btc: 'Coming soon', ltc: 'Coming soon', bch: 'Coming soon',
-    doge: 'Coming soon', dash: 'Coming soon', zec: 'Coming soon',
-    dcr: 'Coming soon', kmd: 'Coming soon', monero: 'Coming soon',
-    ton: 'Coming soon',
-    fuego: 'Reserve'
+    sol: 'Coming in v11', eth: 'Coming in v11', arb: 'Coming in v11',
+    base: 'Coming in v11', bnb: 'Coming in v11', matic: 'Coming in v11',
+    gleec: 'Coming in v11', robinhood: 'Coming in v11', avax: 'Coming in v11',
+    cro: 'Coming in v11', bob: 'Coming in v11', unichain: 'Coming in v11',
+    plasma: 'Coming in v11', pls: 'Coming in v11', monad: 'Coming in v11',
+    linea: 'Coming in v12', zksync: 'Coming in v12', hyperevm: 'Coming in v12',
+    ink: 'Coming in v12', rootstock: 'Coming in v12', gnosis: 'Coming in v12',
+    flare: 'Coming in v12', kaia: 'Coming in v12', scroll: 'Coming in v12',
+    abstract: 'Coming in v12', plume: 'Coming in v12', soneium: 'Coming in v12',
+    doma: 'Coming in v12', beam: 'Coming in v12', moonriver: 'Coming in v12',
+    peaq: 'Coming in v12', sei: 'Coming in v12',
+    btc: 'Coming in v12', ltc: 'Coming in v12', bch: 'Coming in v12',
+    doge: 'Coming in v12', dash: 'Coming in v12', zec: 'Coming in v12',
+    dcr: 'Coming in v12', kmd: 'Coming in v12', monero: 'Coming in v12',
+    ton: 'Coming in v12',
+    fuego: 'Mothership'
   };
   function statusFor(id) {
     return Object.prototype.hasOwnProperty.call(STATUS_BY_ID, id) ? STATUS_BY_ID[id] : 'Not supported';
