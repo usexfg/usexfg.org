@@ -246,7 +246,7 @@ as "generated", because it is the chrome a reader sees first.
    the page title, the hero eyebrow and the `h1`. The links take the width the
    wordmark used to hold and spread evenly across it (`space-evenly` in the nav,
    `flex: 1` + `space-evenly` in the footer row).
-5. Footer: mark alone, square and at full strength like the nav's, the eight
+5. Footer: mark alone at 28px, square and at full strength like the nav's, the eight
    external links spread evenly across the row —
    GitHub · Discord · Explorer · Bitcointalk · 𝕏 · Answers · Docs · ΗΞΔŦ, with
    ΗΞΔŦ last, as in the nav — and `₲ 8,000,008` in mono. Both rows give the
