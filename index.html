@@ -3,22 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fuego Reserve — Unapologetically Private</title>
-    <meta name="description" content="Fuego (XFG) — a private reserve network. Ring signatures, fixed supply of 8,000,008, zero premine. Unapologetically private. Remarkably rare." />
-    <meta name="theme-color" content="#0A0A0A" />
-    <link rel="icon" type="image/png" href="favicons/favicon-32x32.png" sizes="32x32" />
-    <link rel="icon" type="image/png" href="favicons/favicon-16x16.png" sizes="16x16" />
-    <link rel="shortcut icon" href="favicons/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="Fuego Reserve" />
+    <title>Fuego — Reference Implementation</title>
+    <meta name="description" content="Fuego (XFG): private blockchain network. Reference implementation. Ring signatures, fixed supply of 8,000,008, zero premine." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='700' fill='%23fff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E" />
+    <meta name="apple-mobile-web-app-title" content="Fuego" />
 
-    <!-- Maison Typography: Cormorant Garamond (display) + Golos Text (body) + IBM Plex Mono -->
+    <!-- Typography: Cormorant Garamond (display) + Golos Text (body) + IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=EB+Garamond:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet" />
     <script>document.documentElement.classList.add('js');</script>
     <!-- Bump the ?v= number after editing style.css, or browsers will serve the cached copy. -->
-    <link rel="stylesheet" href="style.css?v=24" />
+    <link rel="stylesheet" href="style.css?v=25" />
 
     <!-- Motion kill-switch (mirrored in style.css) -->
     <style>
@@ -37,17 +34,15 @@
     <script src="https://cdnjs.cloud.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Fuego Reserve — Unapologetically Private" />
+    <meta property="og:title" content="Fuego — Reference Implementation" />
     <meta property="og:description" content="Ring signatures. Fixed supply. Zero premine. Sound money banking." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://usexfg.org" />
-    <meta property="og:image" content="https://usexfg.org/assets/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Fuego Reserve — Unapologetically Private" />
+    <meta name="twitter:title" content="Fuego — Reference Implementation" />
     <meta name="twitter:description" content="Ring signatures. Fixed supply. Zero premine. Sound money banking." />
-    <meta name="twitter:image" content="https://usexfg.org/assets/og.png" />
 
     <link rel="canonical" href="https://usexfg.org/" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -61,7 +56,7 @@
       "@type": "WebSite",
       "@id": "https://usexfg.org/#website",
       "url": "https://usexfg.org/",
-      "name": "Fuego Reserve",
+      "name": "Fuego",
       "description": "Fuego (XFG) is a private reserve network: ring signatures, a fixed supply of 8,000,008, and no premine.",
       "inLanguage": "en",
       "publisher": {
@@ -71,9 +66,8 @@
     {
       "@type": "Organization",
       "@id": "https://usexfg.org/#organization",
-      "name": "Fuego Reserve",
+      "name": "Fuego",
       "url": "https://usexfg.org/",
-      "logo": "https://usexfg.org/assets/logo/fuego-nav.png",
       "description": "Fuego is a sovereign private reserve: ring signatures, a hard supply cap of 8,000,008 XFG, and no premine.",
       "sameAs": [
         "https://github.com/usexfg",
@@ -125,12 +119,12 @@
     <nav class="nav-surface">
       <div class="nav-inner">
         <a href="#" class="nav-logo">
-          <img src="assets/logo/fuego-nav.png" alt="Fuego" width="28" height="28" />
-          <span>Fuego Reserve</span>
+          
+          <span>FUEGO</span>
         </a>
         <div class="nav-links" id="nav-links">
           <a href="#why">Reserve</a>
-          <a href="#vault">Vault</a>
+          <a href="#vault">Wallet</a>
           <a href="#swaps">Exchange</a>
           <a href="#accrual">Accrual</a>
           <a href="#specs">Specs</a>
@@ -155,15 +149,15 @@
         <section class="scene hero" id="hero">
           <div class="hero-glow" aria-hidden="true"></div>
           <div class="hero-content">
-            <div class="hero-eyebrow">Fuego Reserve</div>
-          <h1>Sound Money<br /><em>does not ask permission.</em></h1>
+            <div class="hero-eyebrow">Reference implementation — Master brand</div>
+          <h1>Fuego.<br /><em>Private by default.</em></h1>
             <p class="hero-sub">
             Default privacy on every transaction. A fixed supply of 8,000,008 protects
             your purchasing power. No Federal Reserve. No premine. No permission required.
             </p>
             <div class="hero-actions">
-              <a href="https://github.com/usexfg/fuego-suite/releases" class="btn btn-primary" target="_blank" rel="noopener">Acquire Wallet</a>
-              <a href="https://github.com/usexfg/fuego-suite" class="btn btn-ghost" target="_blank" rel="noopener">View Source</a>
+              <a href="https://github.com/usexfg/fuego-suite/releases" class="btn btn-primary" target="_blank" rel="noopener">Download wallet</a>
+              <a href="https://github.com/usexfg/fuego-suite" class="btn btn-ghost" target="_blank" rel="noopener">Source code</a>
             </div>
           </div>
           <div class="hero-stats">
@@ -228,7 +222,7 @@
           <div class="section-atmos" data-depth="1" aria-hidden="true"></div>
           <div class="container">
             <div class="section-label">Banking Instruments</div>
-            <h2 id="vault-title">The Vault.</h2>
+            <h2 id="vault-title">Wallet.</h2>
             <p class="section-sub">Two instruments. One for the terminal, one for the desktop. Both private by default, yours by design.</p>
             <div class="wallet-grid">
               <article class="wallet-card" data-reveal>
@@ -275,8 +269,7 @@
 
               <div id="xfg-galaxy" class="xfg-galaxy-wrapper" data-depth="2">
                 <div class="xfg-galaxy-core">
-                  <img class="core-base" src="assets/logo/fuego-nav.png" alt="Fuego Reserve" width="116" height="116" />
-                  <img class="core-flame" src="coins/xfg-mark.png" alt="" width="116" height="116" aria-hidden="true" />
+                  <span class="core-glyph" aria-hidden="true">₲</span>
                 </div>
               </div>
             </div>
@@ -296,19 +289,19 @@
               <svg viewBox="0 0 460 100" height="90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HEAT">
                 <defs>
                   <linearGradient id="heat-gold" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#8C734B" />
-                    <stop offset="50%" stop-color="#C5A059" />
-                    <stop offset="100%" stop-color="#8C734B" />
+                    <stop offset="0%" stop-color="#8C8C8C" />
+                    <stop offset="50%" stop-color="#FFFFFF" />
+                    <stop offset="100%" stop-color="#8C8C8C" />
                   </linearGradient>
                   <linearGradient id="heat-tilde" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#8C734B" />
-                    <stop offset="50%" stop-color="#C5A059" />
-                    <stop offset="100%" stop-color="#8C734B" />
+                    <stop offset="0%" stop-color="#8C8C8C" />
+                    <stop offset="50%" stop-color="#FFFFFF" />
+                    <stop offset="100%" stop-color="#8C8C8C" />
                   </linearGradient>
                 </defs>
 
                 <!-- Tilde field: back plane -->
-                <g stroke="#8C734B" stroke-width="1.5" stroke-linecap="round" opacity="0.28" fill="none" aria-hidden="true">
+                <g stroke="#8C8C8C" stroke-width="1.5" stroke-linecap="round" opacity="0.28" fill="none" aria-hidden="true">
                   <path d="M 20 25 C 57 18, 93 18, 130 25 C 167 32, 203 32, 240 25 C 277 18, 313 18, 350 25 C 387 32, 423 32, 460 25" />
                   <path d="M 20 45 C 57 38, 93 38, 130 45 C 167 52, 203 52, 240 45 C 277 38, 313 38, 350 45 C 387 52, 423 52, 460 45" />
                   <path d="M 20 65 C 57 58, 93 58, 130 65 C 167 72, 203 72, 240 65 C 277 58, 313 58, 350 65 C 387 72, 423 72, 460 65" />
@@ -352,11 +345,11 @@
                   <svg width="36" height="36" viewBox="0 0 200 200" fill="none">
                     <defs>
                       <linearGradient id="hg-icon" x1="10" y1="100" x2="190" y2="100" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%"   stop-color="#C5A059"/>
-                        <stop offset="100%" stop-color="#8C734B"/>
+                        <stop offset="0%"   stop-color="#FFFFFF"/>
+                        <stop offset="100%" stop-color="#8C8C8C"/>
                       </linearGradient>
                     </defs>
-                    <g stroke="#8C734B" stroke-width="3.5" stroke-linecap="round" opacity="0.35">
+                    <g stroke="#8C8C8C" stroke-width="3.5" stroke-linecap="round" opacity="0.35">
                       <path d="M 18 45 C 48 29, 78 29, 108 45 C 138 61, 168 61, 198 45"/>
                       <path d="M 18 89 C 48 73, 78 73, 108 89 C 138 105, 168 105, 198 89"/>
                       <path d="M 18 133 C 48 117, 78 117, 108 133 C 138 149, 168 149, 198 133"/>
@@ -381,19 +374,19 @@
                 <div class="eco-tag">Mechanism</div>
                 <div class="card-icon" aria-hidden="true">
                   <svg width="36" height="36" viewBox="0 0 200 200">
-                    <circle cx="100" cy="100" r="14" fill="#C5A059"/>
-                    <circle cx="100" cy="68"  r="9"  fill="#EAF6F9"/>
-                    <circle cx="132" cy="100" r="9"  fill="#EAF6F9"/>
-                    <circle cx="100" cy="132" r="9"  fill="#EAF6F9"/>
-                    <circle cx="68"  cy="100" r="9"  fill="#EAF6F9"/>
-                    <circle cx="100" cy="40"  r="6"  fill="#EAF6F9"/>
-                    <circle cx="160" cy="100" r="6"  fill="#EAF6F9"/>
-                    <circle cx="100" cy="160" r="6"  fill="#EAF6F9"/>
-                    <circle cx="40"  cy="100" r="6"  fill="#EAF6F9"/>
-                    <circle cx="100" cy="18"  r="4"  fill="#EAF6F9"/>
-                    <circle cx="182" cy="100" r="4"  fill="#EAF6F9"/>
-                    <circle cx="100" cy="182" r="4"  fill="#EAF6F9"/>
-                    <circle cx="18"  cy="100" r="4"  fill="#EAF6F9"/>
+                    <circle cx="100" cy="100" r="14" fill="#FFFFFF"/>
+                    <circle cx="100" cy="68"  r="9"  fill="#FFFFFF"/>
+                    <circle cx="132" cy="100" r="9"  fill="#FFFFFF"/>
+                    <circle cx="100" cy="132" r="9"  fill="#FFFFFF"/>
+                    <circle cx="68"  cy="100" r="9"  fill="#FFFFFF"/>
+                    <circle cx="100" cy="40"  r="6"  fill="#FFFFFF"/>
+                    <circle cx="160" cy="100" r="6"  fill="#FFFFFF"/>
+                    <circle cx="100" cy="160" r="6"  fill="#FFFFFF"/>
+                    <circle cx="40"  cy="100" r="6"  fill="#FFFFFF"/>
+                    <circle cx="100" cy="18"  r="4"  fill="#FFFFFF"/>
+                    <circle cx="182" cy="100" r="4"  fill="#FFFFFF"/>
+                    <circle cx="100" cy="182" r="4"  fill="#FFFFFF"/>
+                    <circle cx="18"  cy="100" r="4"  fill="#FFFFFF"/>
                   </svg>
                 </div>
                 <h3>The Hearth Floor</h3>
@@ -516,8 +509,8 @@
         <footer>
           <div class="container footer-inner">
             <div class="footer-left">
-              <img src="assets/logo/fuego-nav.png" alt="Fuego" width="22" height="22" loading="lazy" />
-              <span>Fuego Reserve</span>
+              
+              <span>FUEGO</span>
             </div>
             <div class="footer-links">
               <a href="https://github.com/usexfg" target="_blank" rel="noopener">GitHub</a>
@@ -529,6 +522,12 @@
               <a href="/answers.html">Answers</a>
               <a href="https://docs.usexfg.org/" target="_blank" rel="noopener">Docs</a>
             </div>
+            <div class="brand-family" aria-label="Brand family">
+              <span><b>Masterbrand</b> — this site, reference</span>
+              <span>Quiet Ledger · Meridian · Fieldwork · Machine Trust · Private Bureau — in development</span>
+              <span>DIGM — separate brand system</span>
+              <span>Community — open slots</span>
+            </div>
             <div class="footer-right">
               <span class="mono">₲ 8,000,008</span>
             </div>
@@ -538,7 +537,7 @@
       </div>
     </main><!-- /page-wrapper -->
 
-    <script src="js/three-scene.js?v=12"></script>
+    <script src="js/three-scene.js?v=13"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 

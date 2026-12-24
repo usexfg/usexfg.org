@@ -31,20 +31,20 @@
     c.width = c.height = 64;
     var ctx = c.getContext('2d');
     var g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    g.addColorStop(0,    'rgba(234,246,249,1)');
-    g.addColorStop(0.4,  'rgba(234,246,249,0.6)');
-    g.addColorStop(1,    'rgba(234,246,249,0)');
+    g.addColorStop(0,    'rgba(255, 255, 255, 1)');
+    g.addColorStop(0.4,  'rgba(255, 255, 255, 0.6)');
+    g.addColorStop(1,    'rgba(255, 255, 255, 0)');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 64, 64);
     return new THREE.CanvasTexture(c);
   }
   var sprite = makeSprite();
 
-  /* Palette — Maison: Champagne #C5A059 / Muted #9F8250 / White Flame #EAF6F9 / Ember #E8622C */
-  var GOLD   = new THREE.Color(0xC5A059);
-  var GOLD_D = new THREE.Color(0x8C734B);
-  var WHITE  = new THREE.Color(0xEAF6F9);
-  var EMBER  = new THREE.Color(0xE8622C);
+  /* Palette: accent white / dim gray / paper / signal gray */
+  var ACCENT   = new THREE.Color(0xFFFFFF);
+  var ACCENT_DIM = new THREE.Color(0x8C8C8C);
+  var PAPER  = new THREE.Color(0xFFFFFF);
+  var SIGNAL  = new THREE.Color(0xC8C8C8);
 
   /* 180 primary drifters */
   var COUNT = 180;
@@ -60,7 +60,7 @@
     pos[i*3+2] = rng(-25, 15);
 
     var r = Math.random();
-    var c = r < 0.45 ? GOLD : r < 0.75 ? GOLD_D : r < 0.96 ? WHITE : EMBER;
+    var c = r < 0.45 ? ACCENT : r < 0.75 ? ACCENT_DIM : r < 0.96 ? PAPER : SIGNAL;
     col[i*3] = c.r; col[i*3+1] = c.g; col[i*3+2] = c.b;
 
     vel.push({
@@ -95,7 +95,7 @@
     dp[j*3]   = rng(-130, 130);
     dp[j*3+1] = rng(-90, 90);
     dp[j*3+2] = rng(-60, -15);
-    dc[j*3] = GOLD.r; dc[j*3+1] = GOLD.g; dc[j*3+2] = GOLD.b;
+    dc[j*3] = ACCENT.r; dc[j*3+1] = ACCENT.g; dc[j*3+2] = ACCENT.b;
     dv.push({ x: rng(-0.003, 0.003), y: rng(-0.002, 0.002) });
   }
   var dg = new THREE.BufferGeometry();

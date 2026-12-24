@@ -1,6 +1,6 @@
 /* ============================================================
    FUEGO RESERVE — Maison de XFG
-   Palette: Obsidian #0A0A0A / Champagne #C5A059 / Ember #E8622C / White Flame #EAF6F9
+   Palette: Obsidian #000000 / Accent #FFFFFF / Signal #C8C8C8 / Paper #FFFFFF
    Typography: Cormorant Garamond (display) + Golos Text (body) + IBM Plex Mono
    Depth model: depth-0 grain (::after), depth-1 atmosphere (canvas, .section-atmos),
                 depth-2 galaxy + HEAT title, depth-4 static content (default)
@@ -23,7 +23,7 @@
 
 /* --- FOCUS: one visible gold ring on every interactive element --- */
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -35,24 +35,24 @@
 }
 
 :root {
-  /* Core Tones — Maison doctrine (exact values) */
-  --obsidian:       #0A0A0A;
-  --obsidian-soft:  #1C1C1C;
+  /* Core tones */
+  --obsidian:       #000000;
+  --obsidian-soft:  #111111;
 
-  /* Champagne Gold */
-  --gold:           #C5A059;
-  --gold-light:     #C5A059; /* no light-gold substitute — hover uses brightness() */
-  --gold-dim:       #9F8250;
-  --gold-glow:      rgba(197, 160, 89, 0.12);
-  --gold-glow-soft: rgba(197, 160, 89, 0.06);
+  /* Accent */
+  --accent:           #FFFFFF;
+  --accent-light:     #FFFFFF; /* no light-gold substitute — hover uses brightness() */
+  --accent-dim:       #BFBFBF;
+  --accent-glow:      rgba(255, 255, 255, 0.12);
+  --accent-glow-soft: rgba(255, 255, 255, 0.06);
 
-  /* Ember Fire (XFG accent) */
-  --ember:          #E8622C;
-  --ember-glow:     rgba(232, 98, 44, 0.14);
+  /* Signal gray (XFG accent) */
+  --signal:          #C8C8C8;
+  --signal-glow:     rgba(200, 200, 200, 0.14);
 
-  /* White Flame / HEAT accents */
-  --flame-white:    #EAF6F9;
-  --flame-aqua:     #9FD4DE;
+  /* Paper and mid-gray accents */
+  --paper:    #FFFFFF;
+  --mid:     #A6A6A6;
 
   /* Neutrals (warm creams — never pure white) */
   --stone-300:      #B5B5B5;
@@ -69,31 +69,31 @@
   --ease-in-out:    cubic-bezier(0.45, 0, 0.15, 1);
 
   /* Bezel System — solid surfaces, no glass */
-  --bezel-outer:    1px solid rgba(197, 160, 89, 0.14);
-  --bezel-inner:    1px solid rgba(234, 246, 249, 0.06);
+  --bezel-outer:    1px solid rgba(255, 255, 255, 0.14);
+  --bezel-inner:    1px solid rgba(255, 255, 255, 0.06);
   --bezel-radius:   3px;
-  --panel-bg:       #161616;
+  --panel-bg:       #0D0D0D;
 }
 
 /* ============================================================
    CHIAROSCURO — Renaissance varnish over the maison
-   Deep obsidian, cooler gold-leaf edges, candle falloff.
+   Deep obsidian, cooler gold-leaf edges, light falloff.
    Colors only — no borders, radius, padding, or type changes.
    Copy and titles unchanged.
    ============================================================ */
 
 .chiaroscuro {
   /* Deeper recessed panel black */
-  --panel-bg: #111110;
+  --panel-bg: #080808;
   /* Cooler champagne rim — grayer gold, less amber */
-  --bezel-outer: 1px solid rgba(150, 145, 135, 0.26);
-  --bezel-inner: 1px solid rgba(234, 246, 249, 0.03);
+  --bezel-outer: 1px solid rgba(160, 160, 160, 0.26);
+  --bezel-inner: 1px solid rgba(255, 255, 255, 0.03);
 }
 
 /* Nav surface: deeper, cooler gold-leaf rim */
 .chiaroscuro .nav-surface {
-  background: #0C0C0B;
-  border-color: rgba(150, 145, 135, 0.30);
+  background: #000000;
+  border-color: rgba(160, 160, 160, 0.30);
 }
 
 /* Section surfaces: panel with gold-leaf edge (hero excluded) */
@@ -105,31 +105,31 @@
   background: rgba(10, 10, 10, 0.45);
 }
 
-/* Hero: candle falloff vignette — cooler, deeper */
+/* Hero: light falloff vignette — cooler, deeper */
 .chiaroscuro .hero-glow {
-  background: radial-gradient(ellipse 70% 60% at 62% 26%, rgba(176, 152, 96, 0.10), transparent 66%),
-              radial-gradient(ellipse 120% 120% at 50% 130%, #030302 18%, transparent 68%);
+  background: radial-gradient(ellipse 70% 60% at 62% 26%, rgba(255, 255, 255, 0.10), transparent 66%),
+              radial-gradient(ellipse 120% 120% at 50% 130%, #000000 18%, transparent 68%);
 }
-.chiaroscuro .hero { background: #0A0A0A; }
+.chiaroscuro .hero { background: #000000; }
 
-/* Hero text — candle against dark */
-.chiaroscuro .hero-eyebrow { color: #A8A080; }
+/* Hero text — light against dark */
+.chiaroscuro .hero-eyebrow { color: #BFBFBF; }
 .chiaroscuro .hero-eyebrow::before,
 .chiaroscuro .hero-eyebrow::after {
-  background: linear-gradient(90deg, transparent, #A8A080, transparent);
+  background: linear-gradient(90deg, transparent, #BFBFBF, transparent);
 }
-.chiaroscuro .hero h1 { color: var(--flame-white); }
-.chiaroscuro .hero h1 em { color: #C5A059; }
+.chiaroscuro .hero h1 { color: var(--paper); }
+.chiaroscuro .hero h1 em { color: #FFFFFF; }
 .chiaroscuro .hero-sub { color: #8A8A8A; }
 
-.chiaroscuro .btn-ghost { border-color: rgba(150, 145, 135, 0.26); color: #A8A080; }
-.chiaroscuro .btn-ghost:hover { border-color: #A8A080; color: var(--flame-white); }
-.chiaroscuro .btn-sm { border-color: rgba(150, 145, 135, 0.16); color: #6F6B60; }
+.chiaroscuro .btn-ghost { border-color: rgba(160, 160, 160, 0.26); color: #BFBFBF; }
+.chiaroscuro .btn-ghost:hover { border-color: #BFBFBF; color: var(--paper); }
+.chiaroscuro .btn-sm { border-color: rgba(160, 160, 160, 0.16); color: #8F8F8F; }
 
 /* Stat separators */
-.chiaroscuro .stat { border-color: rgba(150, 145, 135, 0.14); }
-.chiaroscuro .stat-value { color: #E4E0D8; }
-.chiaroscuro .stat-label { color: #6F6B60; }
+.chiaroscuro .stat { border-color: rgba(160, 160, 160, 0.14); }
+.chiaroscuro .stat-value { color: #EDEDED; }
+.chiaroscuro .stat-label { color: #8F8F8F; }
 
 /* Cards / bezel panels */
 .chiaroscuro .card,
@@ -139,13 +139,13 @@
 }
 
 /* Section titles under chiaroscuro */
-.chiaroscuro .section h2 { color: #EAF6F9; }
-.chiaroscuro .section h2 em { color: #C5A059; }
+.chiaroscuro .section h2 { color: #FFFFFF; }
+.chiaroscuro .section h2 em { color: #FFFFFF; }
 .chiaroscuro .section-sub { color: #9A9A9A; }
 
 /* Marquee softened under chiaroscuro */
-.chiaroscuro .marquee-line span { color: #6F6B60; }
-.chiaroscuro .marquee-line:nth-child(odd) span { color: #A8A080; }
+.chiaroscuro .marquee-line span { color: #8F8F8F; }
+.chiaroscuro .marquee-line:nth-child(odd) span { color: #BFBFBF; }
 
 
 html {
@@ -214,7 +214,7 @@ section[id] {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(197, 160, 89, 0.18);
+  background: rgba(255, 255, 255, 0.18);
   border: none;
   cursor: pointer;
   transition: all 0.3s var(--ease-out);
@@ -222,13 +222,13 @@ section[id] {
 }
 
 .page-dot.active {
-  background: var(--gold);
-  box-shadow: 0 0 8px var(--gold-glow);
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
   transform: scale(1.5);
 }
 
 .page-dot:hover {
-  background: var(--gold-dim);
+  background: var(--accent-dim);
 }
 
 /* --- Utilities --- */
@@ -239,7 +239,7 @@ a {
 }
 
 a:hover {
-  color: var(--flame-white);
+  color: var(--paper);
 }
 
 code {
@@ -248,7 +248,7 @@ code {
   padding: 0.15em 0.5em;
   border-radius: 2px;
   font-size: 0.875em;
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .mono {
@@ -273,7 +273,7 @@ code {
   font-style: normal;
   font-weight: 500;
   font-size: 1.05em;
-  color: var(--gold);
+  color: var(--accent);
   letter-spacing: 0.04em;
 }
 
@@ -283,7 +283,7 @@ code {
   font-style: normal;
   font-weight: 500;
   font-size: 16px;
-  color: var(--gold-dim);
+  color: var(--accent-dim);
   letter-spacing: 0.04em;
   line-height: 1;
   display: inline-flex;
@@ -292,7 +292,7 @@ code {
 }
 
 .nav-links a.nav-heat:hover {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .section-label {
@@ -301,7 +301,7 @@ code {
   font-weight: 400;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold-dim);
+  color: var(--accent-dim);
   margin-bottom: 20px;
 }
 
@@ -309,9 +309,9 @@ code {
 .nav-surface {
   background: var(--panel-bg);
   border-radius: 12px;
-  border: 1px solid rgba(197, 160, 89, 0.18); /* Gold rim */
+  border: 1px solid rgba(255, 255, 255, 0.18); /* Gold rim */
   box-shadow:
-    inset 0 1px 0 rgba(234, 246, 249, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
     0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
@@ -346,7 +346,7 @@ nav {
   font-weight: 600;
   font-size: 18px;
   letter-spacing: 0.02em;
-  color: var(--flame-white);
+  color: var(--paper);
 }
 
 .nav-logo img {
@@ -377,7 +377,7 @@ nav {
 }
 
 .nav-links a:hover {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .nav-toggle {
@@ -437,7 +437,7 @@ nav {
   margin-left: -350px; /* centered without transform, so GSAP owns transform */
   width: 700px;
   height: 700px;
-  background: radial-gradient(circle, var(--gold-glow-soft) 0%, rgba(197,160,89,0.04) 45%, transparent 70%);
+  background: radial-gradient(circle, var(--accent-glow-soft) 0%, rgba(255, 255, 255, 0.04) 45%, transparent 70%);
   pointer-events: none;
   animation: glowPulse 8s ease-in-out infinite;
 }
@@ -458,7 +458,7 @@ nav {
   font-size: 10px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--gold-dim);
+  color: var(--accent-dim);
   margin-bottom: 32px;
   display: flex;
   align-items: center;
@@ -472,18 +472,18 @@ nav {
   display: block;
   width: 40px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold-dim));
+  background: linear-gradient(90deg, transparent, var(--accent-dim));
 }
 
 .hero-eyebrow::after {
-  background: linear-gradient(90deg, var(--gold-dim), transparent);
+  background: linear-gradient(90deg, var(--accent-dim), transparent);
 }
 
 .hero h1 {
   font-family: var(--font-display);
   font-size: clamp(3rem, 7vw, 6rem);
   font-weight: 300;
-  color: var(--flame-white);
+  color: var(--paper);
   line-height: 1.0;
   letter-spacing: -0.01em;
   margin-bottom: 28px;
@@ -491,7 +491,7 @@ nav {
 
 .hero h1 em {
   font-style: italic;
-  color: var(--gold-light);
+  color: var(--accent-light);
 }
 
 .hero-sub {
@@ -528,7 +528,7 @@ nav {
   transform: translateX(-50%);
   width: 320px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(197,160,89,0.2), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
 }
 
 .stat {
@@ -537,18 +537,18 @@ nav {
   align-items: center;
   gap: 6px;
   padding: 32px 40px;
-  border-right: 1px solid rgba(197, 160, 89, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .stat:first-child {
-  border-left: 1px solid rgba(197, 160, 89, 0.08);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .stat-value {
   font-family: var(--font-display);
   font-size: 26px;
   font-weight: 600;
-  color: var(--flame-white);
+  color: var(--paper);
   letter-spacing: 0.01em;
 }
 
@@ -557,7 +557,7 @@ nav {
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: var(--gold-dim);
+  color: var(--accent-dim);
 }
 
 
@@ -582,27 +582,27 @@ nav {
 }
 
 .btn-primary {
-  background: var(--gold);
+  background: var(--accent);
   color: var(--obsidian);
 }
 
 .btn-primary:hover {
-  background: var(--gold);
-  filter: brightness(1.12); /* champagne hover — no invented light gold */
+  background: var(--accent);
+  filter: brightness(1.12); /* brightness hover */
   color: var(--obsidian);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px var(--gold-glow);
+  box-shadow: 0 8px 24px var(--accent-glow);
 }
 
 .btn-ghost {
   background: transparent;
   color: var(--stone-300);
-  border: 1px solid rgba(197, 160, 89, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .btn-ghost:hover {
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color: var(--accent);
+  color: var(--accent);
   transform: translateY(-2px);
 }
 
@@ -613,14 +613,14 @@ nav {
   border-radius: var(--bezel-radius);
   background: transparent;
   color: var(--stone-500);
-  border: 1px solid rgba(197, 160, 89, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .btn-sm:hover {
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 
@@ -644,7 +644,7 @@ nav {
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 4.5vw, 3.8rem);
   font-weight: 300;
-  color: var(--flame-white);
+  color: var(--paper);
   letter-spacing: 0.01em;
   margin-bottom: 16px;
   line-height: 1.1;
@@ -652,7 +652,7 @@ nav {
 
 .section h2 em {
   font-style: italic;
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .section-sub {
@@ -667,7 +667,7 @@ nav {
 
 /* ============================================================
    DOUBLE-BEZEL CARD SYSTEM
-   A card has an outer bezel (gold) and inner bezel (white flame 6%)
+   A card has an outer bezel (accent) and inner bezel (paper 6%)
    Solid surfaces only — no glass{
   position: relative;
   border: var(--bezel-outer);
@@ -694,7 +694,7 @@ nav {
 }
 
 .pillar-icon {
-  color: var(--gold);
+  color: var(--accent);
   margin-bottom: 24px;
   opacity: 0.8;
 }
@@ -703,7 +703,7 @@ nav {
   font-family: var(--font-display);
   font-size: 24px;
   font-weight: 600;
-  color: var(--flame-white);
+  color: var(--paper);
   margin-bottom: 14px;
   letter-spacing: 0.02em;
 }
@@ -725,8 +725,8 @@ nav {
 .pillar-detail span {
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--gold-dim);
-  border: 1px solid rgba(197, 160, 89, 0.14);
+  color: var(--accent-dim);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   padding: 4px 12px;
   border-radius: 1px;
   letter-spacing: 0.08em;
@@ -737,7 +737,7 @@ nav {
   font-family: var(--font-display);
   font-size: 24px;
   font-weight: 600;
-  color: var(--flame-white);
+  color: var(--paper);
   margin-bottom: 14px;
 }
 
@@ -753,7 +753,7 @@ nav {
 }
 
 .wallet-icon {
-  color: var(--gold-dim);
+  color: var(--accent-dim);
   margin-bottom: 24px;
 }
 
@@ -773,14 +773,14 @@ nav {
 }
 
 .wallet-card:hover {
-  border-color: rgba(197, 160, 89, 0.25);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
 .wallet-card h3 {
   font-family: var(--font-mono);
   font-size: 17px;
   font-weight: 500;
-  color: var(--flame-white);
+  color: var(--paper);
   margin-bottom: 4px;
   letter-spacing: 0.02em;
 }
@@ -790,7 +790,7 @@ nav {
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--gold-dim);
+  color: var(--accent-dim);
   margin-bottom: 18px;
 }
 
@@ -813,7 +813,7 @@ nav {
   font-family: var(--font-mono);
   font-size: 10px;
   color: var(--stone-500);
-  border: 1px solid rgba(234,246,249,0.06);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   padding: 3px 10px;
   border-radius: 1px;
   letter-spacing: 0.06em;
@@ -853,41 +853,14 @@ nav {
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
   width: 116px; height: 116px;
-  background: #0A0A0A;
-  border: 1px solid rgba(197, 160, 89, 0.4);
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   overflow: hidden;
   z-index: 10;
-  box-shadow: 0 0 70px rgba(197, 160, 89, 0.28);
+  box-shadow: 0 0 70px rgba(255, 255, 255, 0.28);
   transition: border-color 0.8s ease, box-shadow 0.8s ease;
-}
-.xfg-galaxy-core img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  transform: translateY(1%) scale(0.79);
-  z-index: 1;
-}
-.xfg-galaxy-core .core-base {
-  transition: opacity 0.25s ease 1.2s;
-}
-.xfg-galaxy-core:hover .core-base {
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-.xfg-galaxy-core .core-flame {
-  opacity: 0;
-  transform: translateY(-3%) scale(0.85);
-  z-index: 2;
-  transition: opacity 0.35s ease;
-}
-.xfg-galaxy-core:hover .core-flame {
-  opacity: 1;
-  transition: opacity 0.25s ease 1.2s;
 }
 .xfg-galaxy-core .core-dust {
   position: absolute;
@@ -898,14 +871,14 @@ nav {
   pointer-events: none;
 }
 .xfg-galaxy-core:hover {
-  border-color: rgba(197, 160, 89, 0.7);
-  box-shadow: 0 0 80px rgba(232, 98, 44, 0.18), 0 0 70px rgba(197, 160, 89, 0.32);
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 80px rgba(200, 200, 200, 0.18), 0 0 70px rgba(255, 255, 255, 0.32);
 }
 .orbit-ring {
   position: absolute;
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
-  border: 1px dashed rgba(197, 160, 89, 0.15);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
   border-radius: 50%;
   animation: spinRing linear infinite;
   pointer-events: none;
@@ -930,8 +903,8 @@ nav {
 }
 .orbit-node-upright {
   width: 100%; height: 100%;
-  background: #0A0A0A;
-  border: 1px solid rgba(197, 160, 89, 0.25);
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   padding: 3px;
@@ -943,8 +916,8 @@ nav {
   user-select: none;
 }
 .orbit-node-upright:hover {
-  border-color: var(--gold);
-  box-shadow: 0 0 16px rgba(197, 160, 89, 0.6);
+  border-color: var(--accent);
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.6);
   z-index: 100;
 }
 .orbit-node-hit {
@@ -986,8 +959,8 @@ nav {
   left: 50%;
   transform: translateX(-50%) translateY(10px);
   background: rgba(20, 20, 20, 0.95);
-  border: 1px solid rgba(197, 160, 89, 0.4);
-  color: var(--flame-white);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: var(--paper);
   font-family: var(--font-mono);
   font-size: 11px;
   padding: 6px 10px;
@@ -1072,7 +1045,7 @@ nav {
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
   opacity: 0.5;
 }
 
@@ -1081,7 +1054,7 @@ nav {
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--ember), transparent);
+  background: linear-gradient(90deg, transparent, var(--signal), transparent);
   opacity: 0.4;
 }
 
@@ -1090,13 +1063,13 @@ nav {
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--flame-aqua), transparent);
+  background: linear-gradient(90deg, transparent, var(--mid), transparent);
   opacity: 0.4;
 }
 
 .eco-card:hover {
-  border-color: rgba(197, 160, 89, 0.26);
-  box-shadow: 0 0 32px var(--gold-glow-soft);
+  border-color: rgba(255, 255, 255, 0.26);
+  box-shadow: 0 0 32px var(--accent-glow-soft);
 }
 
 /* Remove eco-tag pill (no boxes on HEAT) — use plain label text */
@@ -1105,12 +1078,12 @@ nav {
   font-size: 10px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--gold-dim);
+  color: var(--accent-dim);
   margin-bottom: 20px;
 }
 
 .card-icon {
-  color: var(--gold);
+  color: var(--accent);
   margin-bottom: 20px;
   opacity: 0.8;
 }
@@ -1119,7 +1092,7 @@ nav {
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: 600;
-  color: var(--flame-white);
+  color: var(--paper);
   margin-bottom: 14px;
   letter-spacing: 0.02em;
 }
@@ -1141,8 +1114,8 @@ nav {
 .eco-detail span {
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--gold-dim);
-  border: 1px solid rgba(197, 160, 89, 0.12);
+  color: var(--accent-dim);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   padding: 3px 10px;
   border-radius: 1px;
   letter-spacing: 0.08em;
@@ -1169,51 +1142,51 @@ nav {
   font-weight: 400;
   text-align: left;
   padding: 16px 24px 16px 0;
-  border-bottom: 1px solid rgba(197, 160, 89, 0.09);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
   vertical-align: baseline;
 }
 .specs-table tr:first-child th,
 .specs-table tr:first-child td {
-  border-top: 1px solid rgba(197, 160, 89, 0.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .specs-table td {
   font-family: var(--font-mono);
   font-size: 13px;
-  color: var(--flame-white);
+  color: var(--paper);
   text-align: right;
   padding: 16px 0;
-  border-bottom: 1px solid rgba(197, 160, 89, 0.09);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
   letter-spacing: 0.02em;
   vertical-align: baseline;
 }
 .specs-table td a {
-  color: var(--gold);
+  color: var(--accent);
   text-decoration: none;
-  border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
   transition: color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
 }
 .spec-val a:hover {
-  color: var(--flame-white);
-  border-bottom-color: var(--flame-white);
+  color: var(--paper);
+  border-bottom-color: var(--paper);
 }
 
 
 
 /* --- Quiet traceable link --- */
 .inline-link {
-  color: var(--gold);
+  color: var(--accent);
   text-decoration: none;
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
   transition: color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
 }
 .inline-link:hover {
-  color: var(--flame-white);
-  border-bottom-color: var(--flame-white);
+  color: var(--paper);
+  border-bottom-color: var(--paper);
 }
 .table-foot {
   margin-top: 28px;
@@ -1272,11 +1245,11 @@ nav {
   font-family: var(--font-display);
   font-size: 20px;
   font-weight: 600;
-  color: var(--gold);
+  color: var(--accent);
   letter-spacing: 0.04em;
   margin-bottom: 32px;
   padding-bottom: 12px;
-  border-bottom: 1px solid rgba(197, 160, 89, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .rd-item {
@@ -1287,7 +1260,7 @@ nav {
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 500;
-  color: var(--flame-white);
+  color: var(--paper);
   margin-bottom: 8px;
   letter-spacing: 0.01em;
 }
@@ -1304,7 +1277,7 @@ nav {
   font-size: clamp(1.8rem, 3vw, 2.6rem);
   font-weight: 300;
   font-style: italic;
-  color: var(--flame-white);
+  color: var(--paper);
   text-align: center;
   margin-bottom: 0;
   line-height: 1.15;
@@ -1315,7 +1288,7 @@ nav {
    FOOTER
    ============================================================ */
 footer {
-  border-top: 1px solid rgba(197, 160, 89, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 36px 0;
 }
 
@@ -1359,7 +1332,7 @@ footer {
 }
 
 .footer-links a:hover {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .footer-right {
@@ -1392,7 +1365,7 @@ footer {
     left: 0;
     right: 0;
     bottom: 0;
-    background: #0A0A0A;
+    background: #000000;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -1546,20 +1519,20 @@ footer {
 
 /* --- Selection --- */
 ::selection {
-  background: var(--gold-dim);
+  background: var(--accent-dim);
   color: var(--obsidian);
 }
 
 /* RESTORE CARD STYLES */
 .wallet-card, .eco-card, .rd-column {
   background: var(--panel-bg);
-  border: 1px solid rgba(197, 160, 89, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 24px;
 }
 .rd-column { border-radius: 24px; }
 .footer-inner {
   background: rgba(20, 20, 20, 0.6);
-  border: 1px solid rgba(197, 160, 89, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 24px;
 }
 
@@ -1596,7 +1569,7 @@ footer {
   top: -100px;
   left: 16px;
   z-index: 400;
-  background: var(--gold);
+  background: var(--accent);
   color: var(--obsidian);
   font-family: var(--font-mono);
   font-size: 11px;
@@ -1610,7 +1583,7 @@ footer {
 .skip-link:focus {
   top: 16px;
   color: var(--obsidian);
-  outline: 2px solid var(--flame-white);
+  outline: 2px solid var(--paper);
   outline-offset: 2px;
 }
 
@@ -1621,7 +1594,7 @@ footer {
 .section-atmos {
   position: absolute;
   inset: -100px;
-  background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(197, 160, 89, 0.05), transparent 70%);
+  background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(255, 255, 255, 0.05), transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -1636,8 +1609,8 @@ footer {
   font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold-dim);
-  border: 1px solid rgba(197, 160, 89, 0.22);
+  color: var(--accent-dim);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   padding: 4px 12px;
   border-radius: var(--bezel-radius);
   margin: -6px 0 18px;
@@ -1731,3 +1704,26 @@ html.js [data-reveal]:nth-child(4) { transition-delay: 0.24s; }
     scroll-margin-top: 0;
   }
 }
+
+/* Masterbrand: typographic core. No pictorial mark. */
+.xfg-galaxy-core .core-glyph {
+  font-family: var(--font-display);
+  font-size: 58px;
+  line-height: 1;
+  color: #FFFFFF;
+  z-index: 2;
+}
+.brand-family {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #8F8F8F;
+  padding-top: 18px;
+  border-top: 1px solid #262626;
+}
+.brand-family b { color: #FFFFFF; font-weight: 500; }

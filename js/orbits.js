@@ -135,6 +135,8 @@ document.addEventListener("DOMContentLoaded", () => {
   function initCoreDust() {
     const core = galaxy.querySelector(".xfg-galaxy-core");
     if (!core) return;
+    // Masterbrand core is typographic; the image dust morph is retired.
+    if (core.querySelector(".core-glyph")) return;
     const base = core.querySelector(".core-base");
     const flame = core.querySelector(".core-flame");
     if (!base || !flame) return;

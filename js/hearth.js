@@ -7,9 +7,9 @@
   if (!ctx) return;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const EMBER = [232, 98, 44];
-  const DEEP_EMBER = [140, 59, 20];
-  const CHAMPAGNE = [197, 160, 89];
+  const SIGNAL = [200, 200, 200];
+  const DEEP_SIGNAL = [120, 120, 120];
+  const ACCENT = [255, 255, 255];
 
   let w = 0;
   let h = 0;
@@ -70,7 +70,7 @@
       const z = i / rows;
       const y = h - h * 0.06 - h * 0.62 * Math.pow(z, 1.7);
       const alpha = 0.055 * (1 - z * 0.72);
-      ctx.strokeStyle = rgba(CHAMPAGNE, alpha);
+      ctx.strokeStyle = rgba(ACCENT, alpha);
       ctx.lineWidth = Math.max(0.6, 1.15 * (1 - z * 0.55));
       ctx.beginPath();
       ctx.moveTo(-4, y);
@@ -89,16 +89,16 @@
     const r = Math.max(w, h) * (0.78 + pulse * 0.05);
 
     let g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-    g.addColorStop(0, rgba(EMBER, 0.3 + pulse * 0.07));
-    g.addColorStop(0.34, rgba(EMBER, 0.12 + pulse * 0.04));
-    g.addColorStop(0.68, rgba(DEEP_EMBER, 0.05));
-    g.addColorStop(1, rgba(DEEP_EMBER, 0));
+    g.addColorStop(0, rgba(SIGNAL, 0.3 + pulse * 0.07));
+    g.addColorStop(0.34, rgba(SIGNAL, 0.12 + pulse * 0.04));
+    g.addColorStop(0.68, rgba(DEEP_SIGNAL, 0.05));
+    g.addColorStop(1, rgba(DEEP_SIGNAL, 0));
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
 
     g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(w, h) * 0.42);
-    g.addColorStop(0, rgba(CHAMPAGNE, 0.09 + pulse * 0.03));
-    g.addColorStop(1, rgba(CHAMPAGNE, 0));
+    g.addColorStop(0, rgba(ACCENT, 0.09 + pulse * 0.03));
+    g.addColorStop(1, rgba(ACCENT, 0));
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
   }
@@ -117,7 +117,7 @@
 
       const fade = Math.sin(p * Math.PI);
       const flick = 0.72 + 0.28 * Math.sin(t / 90 + i * 1.7);
-      const col = m.warm ? EMBER : CHAMPAGNE;
+      const col = m.warm ? SIGNAL : ACCENT;
       const alpha = fade * flick * (p < 0.12 ? p / 0.12 : 1) * 0.62;
       const size = m.r * (1 - p * 0.45);
 
