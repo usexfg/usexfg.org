@@ -1,87 +1,65 @@
-# BRIEF.md — Masterbrand reference site
+# BRIEF.md — Masterbrand operator manual
 
-Self-authored under explicit creative delegation. The owner directed the
-constraints across the session (quoted below where verbatim); structure and
-device choices are authored here and marked as decisions.
+Self-authored under explicit creative delegation, revised 2026-12-24 after
+owner rejected the pager-format reskin ("brand new website format... reads
+like an auto manual... no full black bg... dark light mode... contrasting
+elements").
 
 ## Step 0 answers
 
-1. **Vibe** (owner): "bold simplistic but sharp and intelligent black and
-   white", ultra clean, no marketing, like a "reference implementation" for
-   the brand.
-2. **Journey** (existing site order, kept): hero, pillars, wallet, private
-   exchange, HΞΔŦ, accrual, numbers/specs, R&D, footer brand family.
-3. **Energy curve** (owner): scroll should feel "very heavy like it's
-   monumental". Calm and monumental throughout, one peak at the exchange.
-4. **Feeling per stage**: see feeling curve below. **Peak**: the Private
-   Exchange chapter — the orbiting chain galaxy around a typographic core.
-5. **Signature move seed** (owner): "Apple-like scrollable elements" plus
-   maximum non-obvious detail within strict black and white. Authored move:
-   the monumental chapter turn (below).
-6. **Range**: premium-minimal. No decoration that is not structure.
-7. **Structure** (authored decision): distinct chapters, not one unbroken
-   world. A reference implementation must stay navigable and stable; a
-   continuous camera flight would hide the cuts a reference site should make
-   visible.
-8. **Assets**: existing site code and assets only. No generated media. The
-   brand is typographic; imagery stays monochrome.
+1. **Vibe** (owner): minimal, cold, calculated, extremely professional,
+   ultra simple but technical. Reads like an auto manual.
+2. **Journey**: cover/data plate, warning, contents, then chapters 01–08 in
+   order, colophon. Linear reading, top to bottom.
+3. **Energy curve**: flat and cold throughout by design. No peaks of
+   spectacle; the loudest element is the cover data plate.
+4. **Feeling**: competence. Every screen says the system is documented,
+   bounded, and checkable. Peak moment: the cover — macro FUEGO® against a
+   live data plate (supply, block time, premine) with barcode.
+5. **Signature move**: the manual itself. Claims are issued only as numbered
+   procedures, spec tables, and warning callouts. There is no marketing
+   surface to scroll past.
+6. **Range**: Swiss Industrial Print (industrial-brutalist-ui skill §2.1):
+   paper #F4F4F0, ink #111111, hazard red #E61919 for warnings and vital
+   markers only. Text-red darkened to #B00D0D to clear 4.5:1.
+7. **Structure**: one linear printed manual. The previous discrete-chapter
+   pager grammar was rejected by the owner and removed, with all motion
+   choreography. Scroll is reading.
+8. **Assets**: none generated. Typography, rules, tables, hazard stripes,
+   barcode pattern. No photography, no pictorial mark.
 
 ## Grammar
 
-Printed chapters (discrete pager sections on desktop, native scroll on
-mobile). Filmic one-shot and worldflight lost because they optimize for a
-single journey flow; a reference hub is entered at any chapter (nav, dots,
-deep links) and must hold still under each. The pager is the grammar, so
-weight lives in the chapter turn, not in a continuous camera.
-
-## Signature move
-
-**The monumental chapter turn.** Each wheel gesture on desktop advances one
-chapter with a 950ms crossfade-rise on a heavy cubic-bezier, while content
-inside resolves from blur. On mobile the same weight comes from scroll-driven
-hero drift (CSS animation-timeline) plus heavy reveals. The footer brand
-family is a draggable, snap-aligned momentum rail: eight sites, one hub,
-every future world site links back here.
+Printed operator manual. Filmic one-shot and worldflight lost: they perform
+a journey, and a reference document must be entered at any section, skimmed,
+and cited by number (§07, Table 5-1). The pager grammar lost because the
+owner rejected the inherited site format outright.
 
 ## Feeling curve
 
-| Act | Feeling | Cause on screen |
+| Act | Feeling | Cause |
 |---|---|---|
-| Hero | Composure | Massive serif, one eyebrow, nothing else moving fast |
-| Pillars | Trust | Three numbered claims, staggered resolve, hairline rules |
-| Wallet | Control | Two still bezel cards, deliberate quiet (authored silence) |
-| Private Exchange | Awe (peak) | Orbiting chain system at differential speeds, typographic core |
-| HΞΔŦ | Precision | Wordmark assembles over a tilde field, then two plain notes |
-| Accrual | Patience | Two columns, one hairline, slow reveals |
-| Numbers | Fact | Tabular figures in a plain table; no counters, no decoration |
-| R&D + family | Resolution | Research columns, then the eight-site rail with Masterbrand lit |
-
-Peak: Private Exchange (largest visual change, galaxy at full orbit).
-Tell-someone sentence: "It's the site where scrolling feels like turning
-pages in a stone ledger, and the footer is an eight-site switchboard."
+| Cover | Authority | Macro type + data plate + barcode, nothing else |
+| Warning | Sobriety | Hazard stripe, red tag, plain limits |
+| Contents | Orientation | Parts-list TOC with section numbers |
+| §01–§06 | Competence | Procedures and tables, identical rhythm |
+| §07 Data plate | Finality | Densest table on the page; caution callout |
+| §08 + colophon | Closure | Eight-site register, inverted black footer |
 
 ## Score (device per beat)
 
 | Beat | Device | Why |
 |---|---|---|
-| Hero | Entrance stagger + scroll drift (native) | First impression of weight |
-| Pillars | Staggered blur-resolve reveal | Claims arrive one by one |
-| Wallet | Stillness (authored silence) | Contrast before the peak; control reads as quiet |
-| Private Exchange | Scrub/parallax orbit (peak) | Differential movement = depth without a camera flight |
-| HΞΔŦ | Reveal over field | The wordmark is the mechanism, shown once |
-| Accrual | Blur-resolve reveal | Patience beat before facts |
-| Numbers | Static table | Authored silence: numbers do not perform |
-| R&D + footer | Horizontal pan rail (drag, snap, momentum) | Lateral travel reads as "options", closing the family map |
+| Cover | Data plate grid | Identity as specification |
+| Warning | Hazard callout | Limits before claims |
+| Contents | Parts list | Navigation as inventory |
+| §01–§06 | Spec tables + procedure steps | Claims in checkable form |
+| §07 | Dense data table + caution | Highest density, deliberate |
+| §08 | Register table (horizontal scroll on mobile) | The family as a parts register |
 
-Devices used: entrance, reveal, stillness, orbit/scrub, pan rail. Five
-families, no two adjacent acts share a device except hero/pillars proximity
-(entrance vs stagger are distinct families here by trigger: load vs in-view).
+## Verification
 
-## Hard limits inherited
-
-Strict black and white only. No fire or flame styling. No marketing copy:
-plain terms, HΞΔŦ glyph for visible asset text, no invented numbers.
-Every text token clears 4.5:1. Motion honors prefers-reduced-motion and
-never hides content if an animation cannot run. Verification: screenshots
-at desktop hero, stacked full page, reduced-motion hero, and 390px phone.
-Not verified headlessly: felt scroll weight on real hardware, iOS momentum.
+Screenshots: desktop cover, full document, 390px phone. Contrast audit:
+ink/paper 17.13, faint 6.29, text-red 6.55, white-on-red 4.65 (all ≥4.5).
+Not verified: auxiliary pages (answers, parked-capital) still use the
+previous stylesheet and are pending manual-format conversion.

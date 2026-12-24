@@ -1,776 +1,305 @@
 <!doctype html>
-<html lang="en" class="home-page">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fuego — Reference Implementation</title>
-    <meta name="description" content="Fuego (XFG): private blockchain network. Reference implementation. Ring signatures, fixed supply of 8,000,008, zero premine." />
-    <meta name="theme-color" content="#000000" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='36' font-weight='700' fill='%23fff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E" />
-    <meta name="apple-mobile-web-app-title" content="Fuego" />
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUEGO — OPERATOR MANUAL · MASTER BRAND</title>
+  <meta name="description" content="Fuego (XFG): private blockchain network. Reference implementation. Ring signatures, fixed supply of 8,000,008, zero premine. Operating manual and brand specification." />
+  <meta name="theme-color" content="#F4F4F0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F4F4F0'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23111' stroke-width='4'/%3E%3Ctext x='32' y='45' font-family='monospace' font-size='34' font-weight='700' fill='%23111' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="manual.css?v=1" />
+</head>
+<body>
+<div class="sheet">
 
-    <!-- Typography: Cormorant Garamond (display) + Golos Text (body) + IBM Plex Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=EB+Garamond:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet" />
-    <script>document.documentElement.classList.add('js');</script>
-    <!-- Bump the ?v= number after editing style.css, or browsers will serve the cached copy. -->
-    <link rel="stylesheet" href="style.css?v=26" />
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <a class="wordmark" href="#top">FUEGO&reg;</a>
+    <p class="docno">Doc. No. MB-2026-01 <span class="red">///</span> Rev 2.0 <span class="red">///</span> Master Brand</p>
+  </header>
 
-    <!-- Motion kill-switch (mirrored in style.css) -->
-    <style>
-      @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.01ms !important;
-          scroll-behavior: auto !important;
-        }
-      }
-    </style>
-
-    <!-- Three.js for particle background -->
-    <!-- Third-party scripts are version-pinned and integrity-checked. If a hash ever fails, the page degrades: three.js is decoration, gsap is motion. -->
-    <script src="https://cdnjs.cloud.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-    <!-- Open Graph -->
-    <meta property="og:title" content="Fuego — Reference Implementation" />
-    <meta property="og:description" content="Ring signatures. Fixed supply. Zero premine. Sound money banking." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://usexfg.org" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Fuego — Reference Implementation" />
-    <meta name="twitter:description" content="Ring signatures. Fixed supply. Zero premine. Sound money banking." />
-
-    <link rel="canonical" href="https://usexfg.org/" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-
-    <!-- Structured data: what Fuego is, in a form search and answer engines can read -->
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://usexfg.org/#website",
-      "url": "https://usexfg.org/",
-      "name": "Fuego",
-      "description": "Fuego (XFG) is a private reserve network: ring signatures, a fixed supply of 8,000,008, and no premine.",
-      "inLanguage": "en",
-      "publisher": {
-        "@id": "https://usexfg.org/#organization"
-      }
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://usexfg.org/#organization",
-      "name": "Fuego",
-      "url": "https://usexfg.org/",
-      "description": "Fuego is a sovereign private reserve: ring signatures, a hard supply cap of 8,000,008 XFG, and no premine.",
-      "sameAs": [
-        "https://github.com/usexfg",
-        "https://github.com/usexfg/fuego-suite",
-        "https://discord.gg/VnASAJc",
-        "https://twitter.com/usexfg",
-        "https://bitcointalk.org/index.php?topic=2712001",
-        "http://explorer.usexfg.org/"
-      ]
-    },
-    {
-      "@type": "Cryptocurrency",
-      "@id": "https://usexfg.org/#xfg",
-      "name": "Fuego",
-      "alternateName": [
-        "XFG",
-        "₲"
-      ],
-      "symbol": "XFG",
-      "cryptoCurrencyCode": "XFG",
-      "url": "https://usexfg.org/",
-      "description": "XFG is the native privacy coin of the Fuego network. Ring signatures with a dynamic decoy count of 8 to 32, stealth one-time sub-addresses, and a hard supply cap of 8,000,008 with no premine."
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://usexfg.org/#fire-wallet",
-      "name": "fire_wallet",
-      "applicationCategory": "FinanceApplication",
-      "description": "Full-node command line and TUI wallet for the Fuego network, with sub-addresses, fire aliases, and local key signing.",
-      "downloadUrl": "https://github.com/usexfg/fuego-suite/releases",
-      "license": "https://github.com/usexfg/fuego-suite",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    }
-  ]
-}
-    </script>
-  </head>
-  <body class="chiaroscuro">
-    <a class="skip-link" href="#main-content">Skip to content</a>
-
-    <!-- Particle Background — depth 1 (global atmosphere) -->
-    <canvas id="three-canvas" data-depth="1" aria-hidden="true"></canvas>
-
-    <!-- NAV -->
-    <nav class="nav-surface">
-      <div class="nav-inner">
-        <a href="#" class="nav-logo">
-          
-          <span>FUEGO</span>
-        </a>
-        <div class="nav-links" id="nav-links">
-          <a href="#why">Reserve</a>
-          <a href="#vault">Wallet</a>
-          <a href="#swaps">Exchange</a>
-          <a href="#accrual">Accrual</a>
-          <a href="#specs">Specs</a>
-          <a href="answers.html">Answers</a>
-          <a href="#rd">R&amp;D</a>
-          <a href="#heat" class="nav-heat">ΗΞΔŦ</a>
-        </div>
-        <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
-          <span></span><span></span>
-        </button>
+  <!-- COVER -->
+  <div class="grid cover" id="top">
+    <div class="cover-main xhair">
+      <p class="eyebrow">[ Reference implementation <span class="red">///</span> Operator manual ]</p>
+      <h1 class="macro">Fuego&reg;</h1>
+      <p class="cover-sub">
+        Private blockchain network<br />
+        Unit: XFG &nbsp;///&nbsp; Flatcoin: HΞΔŦ<br />
+        Read in order. No prior knowledge assumed.
+      </p>
+      <div class="btnrow">
+        <a class="btn solid" href="https://github.com/usexfg/fuego-suite/releases" target="_blank" rel="noopener">Download wallet</a>
+        <a class="btn" href="https://github.com/usexfg/fuego-suite" target="_blank" rel="noopener">Source code</a>
+        <a class="btn" href="https://docs.usexfg.org/" target="_blank" rel="noopener">Documentation</a>
       </div>
+    </div>
+    <div class="cover-data">
+      <dl>
+        <div class="row"><dt>Symbol</dt><dd>XFG</dd></div>
+        <div class="row"><dt>Supply (hard cap)</dt><dd><data value="8000008">8,000,008</data></dd></div>
+        <div class="row"><dt>Block time</dt><dd><data value="480">480</data> SEC</dd></div>
+        <div class="row"><dt>Premine</dt><dd>0</dd></div>
+      </dl>
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- WARNING -->
+  <div class="warn-stripe" aria-hidden="true"></div>
+  <div class="warn">
+    <p class="warn-tag">Warning</p>
+    <p class="warn-body"><b>XFG is a cryptocurrency.</b> Privacy is a property of the protocol, not a promise by any operator. HΞΔŦ targets purchasing power; it is not redeemable for fiat and carries no price guarantee. Certificates of Deposit pay yield only from protocol fees actually collected. Read §07 before committing funds.</p>
+  </div>
+
+  <!-- CONTENTS -->
+  <nav class="toc" aria-label="Contents">
+    <h2 class="sr">Contents</h2>
+    <a class="toc-row" href="#s1"><span class="no">01</span><span class="t">System overview</span><span class="ref">§01</span></a>
+    <a class="toc-row" href="#s2"><span class="no">02</span><span class="t">Assets</span><span class="ref">§02</span></a>
+    <a class="toc-row" href="#s3"><span class="no">03</span><span class="t">Market — Hearth</span><span class="ref">§03</span></a>
+    <a class="toc-row" href="#s4"><span class="no">04</span><span class="t">Savings — Certificates of Deposit</span><span class="ref">§04</span></a>
+    <a class="toc-row" href="#s5"><span class="no">05</span><span class="t">Cross-chain settlement</span><span class="ref">§05</span></a>
+    <a class="toc-row" href="#s6"><span class="no">06</span><span class="t">Interfaces</span><span class="ref">§06</span></a>
+    <a class="toc-row" href="#s7"><span class="no">07</span><span class="t">Specifications</span><span class="ref">§07</span></a>
+    <a class="toc-row" href="#s8"><span class="no">08</span><span class="t">Brand family</span><span class="ref">§08</span></a>
+  </nav>
+
+  <!-- 01 OVERVIEW -->
+  <section class="chapter" id="s1">
+    <div class="chapter-head">
+      <div>
+        <p class="chapter-no"><span class="red">§01</span> System overview</p>
+        <h2 class="chapter-title">One system.<br />Six components.</h2>
+      </div>
+      <p class="chapter-glyph" aria-hidden="true">01</p>
+    </div>
+    <div class="prose">
+      <p class="lead">Fuego is a private economic zone on a single chain: a sealed base coin, a purchasing-power unit, a native market, a term savings instrument, a border to external chains, and software interfaces for people and machines.</p>
+      <p>Every transaction is private by default at the protocol layer: ring signatures hide the sender set (dynamic decoys, minimum ring 8), stealth one-time addresses hide the recipient, and amounts are committed. No account, no custodian, and no counterparty are required to hold, save, trade, or settle.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="spec">
+        <caption>Table 1-1 — System components</caption>
+        <thead><tr><th>Unit</th><th>Function</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td class="cell-name">XFG</td><td>Base asset. Energy and settlement unit of the network.</td><td>Hard cap <data>8,000,008</data>. No premine.</td></tr>
+          <tr><td class="cell-name">HΞΔŦ</td><td>Flatcoin. Purchasing-power unit; unit of account for savings.</td><td>Minted by burning XFG. §02.</td></tr>
+          <tr><td class="cell-name">HEARTH</td><td>On-chain XFG/HΞΔŦ market: call auction plus AMM pool.</td><td>1% taker fee. §03.</td></tr>
+          <tr><td class="cell-name">CD</td><td>Certificate of Deposit. Term-locked HΞΔŦ earning protocol fees.</td><td>6–72 epochs. §04.</td></tr>
+          <tr><td class="cell-name">SWAPXFG</td><td>Cross-chain atomic settlement to external chains.</td><td>Adaptor signatures. §05.</td></tr>
+          <tr><td class="cell-name">VALISE</td><td>Operator interfaces: GUI, CLI, TUI, RPC, MCP.</td><td>§06.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 02 ASSETS -->
+  <section class="chapter" id="s2">
+    <div class="chapter-head">
+      <div>
+        <p class="chapter-no"><span class="red">§02</span> Assets</p>
+        <h2 class="chapter-title">Two assets.<br />One direction<br />of conversion.</h2>
+      </div>
+      <p class="chapter-glyph" aria-hidden="true">02</p>
+    </div>
+    <div class="grid blocks">
+      <div class="cell xhair">
+        <p class="cell-tag">[ Base asset ]</p>
+        <p class="cell-name-big">XFG</p>
+        <p>Mined, received, or swapped in. XFG is the only input asset: it secures the chain, pays network fees, and is burned to create HΞΔŦ. Burned XFG returns to block rewards under consensus rules, so the cap holds.</p>
+      </div>
+      <div class="cell xhair">
+        <p class="cell-tag">[ Flatcoin ]</p>
+        <p class="cell-name-big">HΞΔŦ</p>
+        <p>A purchasing-power unit, not a fiat peg. Reference value is the Hearthstone (FCI initial value 158 cents, re-based quarterly from v12). Minted only by burning XFG at the Hearth price. Never deposited directly: see Procedure 2.1.</p>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><p class="step-body"><b>Acquire XFG.</b> Mine, receive, or swap in (§05). Confirm balance in your wallet (§06).</p></li>
+      <li><p class="step-body"><b>Burn to mint.</b> In the wallet, specify the XFG amount. The burn is priced at the Hearth TWAP; a 1% mint premium (v11+) is retained inside the burn as protocol LP inventory. It is not a fee and pays no yield.</p></li>
+      <li><p class="step-body"><b>Receive HΞΔŦ.</b> Minting is irreversible. To exit HΞΔŦ, sell on Hearth (§03) instead of burning.</p></li>
+    </ol>
+  </section>
+
+  <!-- 03 HEARTH -->
+  <section class="chapter" id="s3">
+    <div class="chapter-head">
+      <div>
+        <p class="chapter-no"><span class="red">§03</span> Market</p>
+        <h2 class="chapter-title">Hearth.</h2>
+      </div>
+      <p class="chapter-glyph" aria-hidden="true">03</p>
+    </div>
+    <div class="prose">
+      <p class="lead">One pool inventory, two uses. The constant-product pool is the balance sheet; the same reserves quote as makers in each block's call auction, and leftover demand executes against the pool curve.</p>
+      <p>Limit orders are backed by deposits declared in the transaction. There are no unbacked orders and no separate order book. Expired deposits remain claimable; wallets withdraw them automatically after sync.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="spec">
+        <caption>Table 3-1 — Hearth parameters</caption>
+        <thead><tr><th>Parameter</th><th>Value</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td class="cell-name">Taker fee</td><td class="num">1.00%</td><td>Per fill, both directions.</td></tr>
+          <tr><td class="cell-name">Fee split (v11)</td><td class="num">30 / 70</td><td>30% CD yield pool / 70% maker rebate.</td></tr>
+          <tr><td class="cell-name">Fee split (v12)</td><td class="num">70 / 30</td><td>CD share rises; maker rebate falls.</td></tr>
+          <tr><td class="cell-name">LP deposits</td><td>Balanced only</td><td>Single-sided deposits mint no shares.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 04 CDS -->
+  <section class="chapter" id="s4">
+    <div class="chapter-head">
+      <div>
+        <p class="chapter-no"><span class="red">§04</span> Savings</p>
+        <h2 class="chapter-title">Certificates<br />of Deposit.</h2>
+      </div>
+      <p class="chapter-glyph" aria-hidden="true">04</p>
+    </div>
+    <div class="prose">
+      <p class="lead">Lock HΞΔŦ for a fixed term. Interest is paid from protocol fees collected in that epoch. Nothing is issued to pay a promise.</p>
+      <p>Two revenue streams fund yield: the Hearth taker fee (§03) and the atomic swap fee (§05). In lean epochs a Bonus Vault tops returns up to the protocol floor rate, capped by the vault balance. A shortfall can reduce payment; no fixed APY is guaranteed.</p>
+    </div>
+    <ol class="steps">
+      <li><p class="step-body"><b>Hold HΞΔŦ.</b> CDs lock HΞΔŦ only. XFG cannot be deposited directly (§02, Procedure 2.1 first).</p></li>
+      <li><p class="step-body"><b>Select term.</b> 6, 18, 36, or 72 epochs. One epoch is 900 blocks, nominally five days.</p></li>
+      <li><p class="step-body"><b>Pay creation fee in XFG.</b> The fee is declared in the deposit transaction and scales with term. It funds protocol LP inventory; it is not yield.</p></li>
+      <li><p class="step-body"><b>Withdraw at maturity.</b> Principal plus accrued interest returns to your wallet. Matured positions may be rolled into a new CD.</p></li>
+    </ol>
+  </section>
+
+  <!-- 05 SWAPS -->
+  <section class="chapter" id="s5">
+    <div class="chapter-head">
+      <div>
+        <p class="chapter-no"><span class="red">§05</span> Settlement</p>
+        <h2 class="chapter-title">Cross-chain<br />settlement.</h2>
+      </div>
+      <p class="chapter-glyph" aria-hidden="true">05</p>
+    </div>
+    <div class="prose">
+      <p class="lead">SwapXFG settles peer-to-peer with adaptor signatures. No bridge, no wrapper, no custodian at either end.</p>
+      <p>Atomicity is cryptographic: either both legs complete or both refund. A completed swap on the Fuego side carries a 1% fee at initiation and 1% on claim (2% round trip), split 80% to the CD yield pool and 20% to the Bonus Vault from v11. External chain costs are separate.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="spec">
+        <caption>Table 5-1 — Swap catalog status</caption>
+        <thead><tr><th>Class</th><th>Count</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="cell-name">Catalog IDs</td><td class="num">46</td><td>Wire IDs reserved in the swap catalog. Never renumbered.</td></tr>
+          <tr><td class="cell-name">Can start a swap</td><td class="num">35</td><td>Once the local daemon is configured with signer, RPC, and contract.</td></tr>
+          <tr><td class="cell-name">Active + Adapter</td><td class="num">19 + 17</td><td>Dedicated clients and generic EVM adapter pairs.</td></tr>
+          <tr><td class="cell-name">Gated / Staged</td><td class="num">6 + 4</td><td>Client present or reserved; end-to-end gate not yet passed.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 06 INTERFACES -->
+  <section class="chapter" id="s6">
+    <div class="chapter-head">
+      <div>
+        <p class="chapter-no"><span class="red">§06</span> Interfaces</p>
+        <h2 class="chapter-title">Operator<br />interfaces.</h2>
+      </div>
+      <p class="chapter-glyph" aria-hidden="true">06</p>
+    </div>
+    <div class="table-wrap">
+      <table class="spec">
+        <caption>Table 6-1 — Interfaces</caption>
+        <thead><tr><th>Unit</th><th>Access</th><th>Function</th></tr></thead>
+        <tbody>
+          <tr><td class="cell-name">fire_wallet</td><td>CLI / TUI</td><td>Send, receive, mint HΞΔŦ, open CDs, swap, pool operations.</td></tr>
+          <tr><td class="cell-name">walletd</td><td>JSON-RPC</td><td>Programmatic wallet for services and the GUI.</td></tr>
+          <tr><td class="cell-name">Fuego Valise</td><td>Desktop GUI</td><td>Graphical wallet and cross-chain tab. Separate repository.</td></tr>
+          <tr><td class="cell-name">fuegod</td><td>Node + RPC</td><td>Chain sync and queries: <span class="term">/heat_metrics</span> <span class="term">/amm_quote</span> <span class="term">/amm_pool_info</span>.</td></tr>
+          <tr><td class="cell-name">MCP server</td><td>Agent protocol</td><td>Machine-readable access for software operators.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 07 SPECS -->
+  <section class="chapter" id="s7">
+    <div class="chapter-head">
+      <div>
+        <p class="chapter-no"><span class="red">§07</span> Specifications</p>
+        <h2 class="chapter-title">Data plate.</h2>
+      </div>
+      <p class="chapter-glyph" aria-hidden="true">07</p>
+    </div>
+    <div class="table-wrap">
+      <table class="spec">
+        <caption>Table 7-1 — Network data plate. Verify against <span class="term">src/CryptoNoteConfig.h</span> before quoting.</caption>
+        <thead><tr><th>Item</th><th>Data</th></tr></thead>
+        <tbody>
+          <tr><td class="cell-name">Base asset</td><td>XFG — private CryptoNote coin. Ring signatures, stealth one-time addresses, subaddresses.</td></tr>
+          <tr><td class="cell-name">Supply</td><td><data>8,000,008</data> XFG hard cap. Zero premine. No tail emission.</td></tr>
+          <tr><td class="cell-name">Block time</td><td><data>480</data> seconds nominal.</td></tr>
+          <tr><td class="cell-name">Proof of work</td><td>CryptoNight, variant-gated. DMWDA difficulty adjustment.</td></tr>
+          <tr><td class="cell-name">Ring size</td><td>Dynamic: 32 / 16 / minimum 8 decoys, pool-depth dependent.</td></tr>
+          <tr><td class="cell-name">Flatcoin</td><td>HΞΔŦ — purchasing-power unit. Minted by burning XFG at Hearth TWAP.</td></tr>
+          <tr><td class="cell-name">Epoch</td><td><data>900</data> blocks (nominally five days). CD terms: 6 / 18 / 36 / 72 epochs.</td></tr>
+          <tr><td class="cell-name">Transport</td><td>TCP P2P (Levin). Optional Tor / I2P.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn-stripe" aria-hidden="true" style="margin-top:26px;"></div>
+    <div class="warn" style="border:1px solid var(--ink); border-top:none;">
+      <p class="warn-tag">Caution</p>
+      <p class="warn-body">Figures on this plate change at protocol upgrades (v11, v12). Where this document and the source constants disagree, the source is correct and this document is the defect. Report discrepancies with the constant name and file.</p>
+    </div>
+  </section>
+
+  <!-- 08 FAMILY -->
+  <section class="chapter" id="s8" style="border-bottom:none;">
+    <div class="chapter-head">
+      <div>
+        <p class="chapter-no"><span class="red">§08</span> Brand family</p>
+        <h2 class="chapter-title">Eight sites.<br />One hub.</h2>
+      </div>
+      <p class="chapter-glyph" aria-hidden="true">08</p>
+    </div>
+    <div class="prose">
+      <p>This document is the hub. Each brand site below is a separate front door into the same system and links back here. Community slots are open: see the community brief in the <span class="term">fuego-suite</span> repository (<span class="term">docs/brand/COMMUNITY_BRIEF.md</span>).</p>
+    </div>
+    <div class="table-wrap">
+      <table class="spec">
+        <caption>Table 8-1 — Brand family register</caption>
+        <thead><tr><th>No.</th><th>Site</th><th>Register</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td class="num">00</td><td class="cell-name">MASTERBRAND</td><td>Reference implementation. This document.</td><td>Active</td></tr>
+          <tr><td class="num">01</td><td class="cell-name">QUIET LEDGER</td><td>Privacy as civil infrastructure.</td><td>In development</td></tr>
+          <tr><td class="num">02</td><td class="cell-name">MERIDIAN</td><td>One account, every chain.</td><td>In development</td></tr>
+          <tr><td class="num">03</td><td class="cell-name">FIELDWORK</td><td>Savings that keep their word.</td><td>In development</td></tr>
+          <tr><td class="num">04</td><td class="cell-name">MACHINE TRUST</td><td>Settlement for autonomous software.</td><td>In development</td></tr>
+          <tr><td class="num">05</td><td class="cell-name">PRIVATE BUREAU</td><td>Confidential wealth, sovereign capital.</td><td>In development</td></tr>
+          <tr><td class="num">06</td><td class="cell-name">DIGM</td><td>Separate brand system. No Fuego lockups.</td><td>Separate guide required</td></tr>
+          <tr><td class="num">07</td><td class="cell-name">COMMUNITY</td><td>Open slots. Agent prompt template provided.</td><td>2 open, 1 reserved</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="colophon">
+    <nav class="links" aria-label="Elsewhere">
+      <a href="https://github.com/usexfg" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/usexfg/fuego-suite" target="_blank" rel="noopener">fuego-suite</a>
+      <a href="https://docs.usexfg.org/" target="_blank" rel="noopener">Documentation</a>
+      <a href="answers.html">Answers</a>
+      <a href="http://explorer.usexfg.org/" target="_blank" rel="noopener">Explorer</a>
+      <a href="https://discord.gg/VnASAJc" target="_blank" rel="noopener">Discord</a>
     </nav>
+    <p class="fine">Fuego&reg; — Master brand / Reference implementation / Doc. MB-2026-01 Rev 2.0<br />
+    Figures verified against source constants at time of issue. &copy; Fuego network contributors.</p>
+  </footer>
 
-    <!-- PAGE DOT NAV (desktop pager only) -->
-    <div class="page-dots" id="pageDots"></div>
-
-    <!-- PAGE WRAPPER -->
-    <main id="main-content" class="page-wrapper">
-
-      <!-- 0: HERO -->
-      <div class="page-section active" data-section="hero">
-        <section class="scene hero" id="hero">
-          <div class="hero-glow" aria-hidden="true"></div>
-          <div class="hero-content">
-            <div class="hero-eyebrow">Reference implementation — Master brand</div>
-          <h1>Fuego.<br /><em>Private by default.</em></h1>
-            <p class="hero-sub">
-            Default privacy on every transaction. A fixed supply of 8,000,008 protects
-            your purchasing power. No Federal Reserve. No premine. No permission required.
-            </p>
-            <div class="hero-actions">
-              <a href="https://github.com/usexfg/fuego-suite/releases" class="btn btn-primary" target="_blank" rel="noopener">Download wallet<span class="btn-in" aria-hidden="true">↗</span></a>
-              <a href="https://github.com/usexfg/fuego-suite" class="btn btn-ghost" target="_blank" rel="noopener">Source code<span class="btn-in" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <div class="hero-stats">
-            <div class="stat"><span class="stat-value">₲</span><span class="stat-label">Symbol</span></div>
-            <div class="stat"><span class="stat-value">8,000,008</span><span class="stat-label">Max Supply</span></div>
-            <div class="stat"><span class="stat-value">480s</span><span class="stat-label">Block Time</span></div>
-            <div class="stat"><span class="stat-value">0</span><span class="stat-label">Premine</span></div>
-          </div>
-        </section>
-      </div>
-
-      <!-- 1: WHY FUEGO -->
-      <div class="page-section" data-section="why">
-        <section class="scene section" id="why" aria-labelledby="why-title">
-          <div class="section-atmos" data-depth="1" aria-hidden="true"></div>
-          <div class="container">
-            <div class="section-label">The Reserve Pillars</div>
-          <h2 id="why-title">Unapologetically private.<br /><em>Remarkably rare.</em></h2>
-            <div class="pillars">
-              <article class="pillar" data-reveal>
-                <div class="pillar-icon" aria-hidden="true">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                  </svg>
-                </div>
-                <h3 class="fire-text">Rarity</h3>
-                <p>Hard-capped at 8,000,008 XFG. No inflation schedule. No tail emission. Burned XFG returns to network block rewards — preserving scarcity across generations.</p>
-                <div class="pillar-detail"><span>Hard Cap</span><span>7 Decimals</span><span>Fair Launch</span></div>
-              </article>
-              <article class="pillar" data-reveal>
-                <div class="pillar-icon" aria-hidden="true">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  </svg>
-                </div>
-              <h3 class="fire-text">Stealth Wealth</h3>
-                <p>Dynamic ring signature sets mix every transaction with up to 32 decoys. Stealth one-time sub-addresses obscure recipients. Observers see cryptographic noise — not your business.</p>
-                <div class="pillar-detail"><span>min mixin ≥ 8</span><span>Stealth Addresses</span><span>Key Images</span></div>
-              </article>
-              <article class="pillar" data-reveal>
-                <div class="pillar-icon" aria-hidden="true">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                    <circle cx="9" cy="7" r="4"/>
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                  </svg>
-                </div>
-              <h3 class="fire-text">Sovereign by design</h3>
-              <p>No venture capital. No premine. No corporation. Just 8 years of community cooperation, mathematics, and open-source code. Fuego belongs to those who use it.</p>
-                <div class="pillar-detail"><span>Open Source</span><span>No Premine</span><span>Community Run</span></div>
-              </article>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- 2: THE VAULT -->
-      <div class="page-section" data-section="vault">
-        <section class="scene section section-dark" id="vault" aria-labelledby="vault-title">
-          <div class="section-atmos" data-depth="1" aria-hidden="true"></div>
-          <div class="container">
-            <div class="section-label">Banking Instruments</div>
-            <h2 id="vault-title">Wallet.</h2>
-            <p class="section-sub">Two instruments. One for the terminal, one for the desktop. Both private by default, yours by design.</p>
-            <div class="wallet-grid">
-              <article class="wallet-card" data-reveal>
-                <div class="wallet-icon" aria-hidden="true">
-                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
-                  </svg>
-                </div>
-                <h3>fire_wallet</h3>
-                <p class="wallet-type">Command Line / TUI</p>
-                <p>Full-node CLI and TUI wallet. Banking from the terminal for maximum sovereignty over your reserves.</p>
-                <div class="wallet-features"><span>Full node</span><span>Subaddresses</span><span>fire aliases</span><span>Key signing</span></div>
-                <a href="https://github.com/usexfg/fuego-suite/releases" class="btn btn-sm" target="_blank" rel="noopener">Download</a>
-              </article>
-              <article class="wallet-card" data-reveal>
-                <div class="wallet-icon" aria-hidden="true">
-                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
-                  </svg>
-                </div>
-                <h3>Fuego Valise</h3>
-                <p class="wallet-type">Desktop GUI</p>
-                <div class="status-tag">Arriving with v11</div>
-                <p>Visual banking interface. Convey, receive, and hold reserves from a clean desktop environment.</p>
-                <div class="wallet-features"><span>GUI</span><span>Linux / Mac / Windows</span><span>Reserve</span><span>Exchange</span></div>
-              </article>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- 3: PRIVATE EXCHANGE -->
-      <div class="page-section" data-section="swaps">
-        <section class="scene section section-dark" id="swaps" aria-labelledby="swaps-title">
-          <div class="section-atmos" data-depth="1" aria-hidden="true"></div>
-          <div class="container">
-            <div class="swaps-layout">
-              <div class="swaps-text" data-reveal>
-                <div class="section-label">Cross-Chain — Peer to Peer</div>
-                <h2 id="swaps-title">Private Exchange.</h2>
-                <div class="status-tag">Arriving with v11</div>
-                <p class="section-sub">Trustless cross-chain exchange via adaptor signatures and DLEQ proofs. No bridges. No wrappers. No permission required. Swaps into Fuego are private by default; a swap out to a public chain is only as private as that chain allows.</p>
-              </div>
-
-              <div id="xfg-galaxy" class="xfg-galaxy-wrapper" data-depth="2">
-                <div class="xfg-galaxy-core">
-                  <span class="core-glyph" aria-hidden="true">₲</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- 4: HEAT / ΗΞΔŦ -->
-      <div class="page-section" data-section="heat">
-        <section class="scene section" id="heat" aria-labelledby="heat-title">
-          <div class="section-atmos" data-depth="1" aria-hidden="true"></div>
-          <div class="container">
-            <h2 class="visually-hidden" id="heat-title">ΗΞΔŦ</h2>
-
-            <!-- HEAT SVG TITLE — tilde field behind the wordmark -->
-            <div class="heat-title-svg" data-depth="2">
-              <svg viewBox="0 0 460 100" height="90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HEAT">
-                <defs>
-                  <linearGradient id="heat-gold" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#8C8C8C" />
-                    <stop offset="50%" stop-color="#FFFFFF" />
-                    <stop offset="100%" stop-color="#8C8C8C" />
-                  </linearGradient>
-                  <linearGradient id="heat-tilde" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#8C8C8C" />
-                    <stop offset="50%" stop-color="#FFFFFF" />
-                    <stop offset="100%" stop-color="#8C8C8C" />
-                  </linearGradient>
-                </defs>
-
-                <!-- Tilde field: back plane -->
-                <g stroke="#8C8C8C" stroke-width="1.5" stroke-linecap="round" opacity="0.28" fill="none" aria-hidden="true">
-                  <path d="M 20 25 C 57 18, 93 18, 130 25 C 167 32, 203 32, 240 25 C 277 18, 313 18, 350 25 C 387 32, 423 32, 460 25" />
-                  <path d="M 20 45 C 57 38, 93 38, 130 45 C 167 52, 203 52, 240 45 C 277 38, 313 38, 350 45 C 387 52, 423 52, 460 45" />
-                  <path d="M 20 65 C 57 58, 93 58, 130 65 C 167 72, 203 72, 240 65 C 277 58, 313 58, 350 65 C 387 72, 423 72, 460 65" />
-                  <path d="M 20 85 C 57 78, 93 78, 130 85 C 167 92, 203 92, 240 85 C 277 78, 313 78, 350 85 C 387 92, 423 92, 460 85" />
-                </g>
-                <!-- Tilde field: front plane -->
-                <g stroke="url(#heat-tilde)" stroke-width="3" stroke-linecap="round" opacity="0.38" fill="none" aria-hidden="true">
-                  <path d="M 10 15 C 47 8, 83 8, 120 15 C 157 22, 193 22, 230 15 C 267 8, 303 8, 340 15 C 377 22, 413 22, 450 15" />
-                  <path d="M 10 35 C 47 28, 83 28, 120 35 C 157 42, 193 42, 230 35 C 267 28, 303 28, 340 35 C 377 42, 413 42, 450 35" />
-                  <path d="M 10 55 C 47 48, 83 48, 120 55 C 157 62, 193 62, 230 55 C 267 48, 303 48, 340 55 C 377 62, 413 62, 450 55" />
-                  <path d="M 10 75 C 47 68, 83 68, 120 75 C 157 82, 193 82, 230 75 C 267 68, 303 68, 340 75 C 377 82, 413 82, 450 75" />
-                </g>
-
-                <!-- H -->
-                <g fill="url(#heat-gold)">
-                  <rect x="15" y="5" width="14" height="90" />
-                  <rect x="75" y="5" width="14" height="90" />
-                  <rect x="29" y="43" width="46" height="14" />
-                </g>
-                <!-- Ξ — capital Xi, gold gradient -->
-                <g fill="url(#heat-gold)">
-                  <rect x="139" y="5" width="60" height="14" />
-                  <rect x="147" y="43" width="44" height="14" />
-                  <rect x="139" y="81" width="60" height="14" />
-                </g>
-                <!-- Δ -->
-                <path fill="url(#heat-gold)" fill-rule="evenodd" d="M 249 95 L 289 5 L 329 95 Z M 268 83 L 289 35 L 310 83 Z" />
-                <!-- Ŧ -->
-                <g fill="url(#heat-gold)">
-                  <rect x="379" y="5" width="66" height="14" />
-                  <rect x="405" y="19" width="14" height="76" />
-                  <rect x="381" y="41" width="62" height="13" />
-                </g>
-              </svg>
-            </div>
-
-            <div class="eco-grid two-cols">
-              <article class="eco-card eco-heat" data-reveal>
-                <div class="eco-tag">Flatcoin</div>
-                <div class="card-icon" aria-hidden="true">
-                  <svg width="36" height="36" viewBox="0 0 200 200" fill="none">
-                    <defs>
-                      <linearGradient id="hg-icon" x1="10" y1="100" x2="190" y2="100" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%"   stop-color="#FFFFFF"/>
-                        <stop offset="100%" stop-color="#8C8C8C"/>
-                      </linearGradient>
-                    </defs>
-                    <g stroke="#8C8C8C" stroke-width="3.5" stroke-linecap="round" opacity="0.35">
-                      <path d="M 18 45 C 48 29, 78 29, 108 45 C 138 61, 168 61, 198 45"/>
-                      <path d="M 18 89 C 48 73, 78 73, 108 89 C 138 105, 168 105, 198 89"/>
-                      <path d="M 18 133 C 48 117, 78 117, 108 133 C 138 149, 168 149, 198 133"/>
-                      <path d="M 18 177 C 48 161, 78 161, 108 177 C 138 193, 168 193, 198 177"/>
-                    </g>
-                    <g stroke="url(#hg-icon)" stroke-width="8" stroke-linecap="round">
-                      <path d="M 10 23 C 40 7, 70 7, 100 23 C 130 39, 160 39, 190 23"/>
-                      <path d="M 10 67 C 40 51, 70 51, 100 67 C 130 83, 160 83, 190 67"/>
-                      <path d="M 10 111 C 40 95, 70 95, 100 111 C 130 127, 160 127, 190 111"/>
-                      <path d="M 10 155 C 40 139, 70 139, 100 155 C 130 171, 160 171, 190 155"/>
-                    </g>
-                  </svg>
-                </div>
-                <h3><span class="heat-glyph" aria-label="HEAT">ΗΞΔŦ</span> &mdash; The Enthalpy</h3>
-                <div class="status-tag">Arriving with v11</div>
-              <p>Designed to preserve purchasing power from the silent tax of fiat currency inflation. <span class="heat-glyph" aria-label="HEAT">ΗΞΔŦ</span> tracks the US dollar's rate of inflation through Fuego Cost Index- a price index created by miners submitting local energy costs. Keeping your hard-earned value protected from inflation — not extracted by it. Burn XFG to mint.</p>
-              <div class="eco-detail"><span>Flatcoin</span><span>Colored Coin</span><span>Burn to Mint</span></div>
-              </article>
-
-              <article class="eco-card eco-heat hearth-card" data-reveal>
-                <canvas class="hearth-canvas" aria-hidden="true"></canvas>
-                <div class="eco-tag">Mechanism</div>
-                <div class="card-icon" aria-hidden="true">
-                  <svg width="36" height="36" viewBox="0 0 200 200">
-                    <circle cx="100" cy="100" r="14" fill="#FFFFFF"/>
-                    <circle cx="100" cy="68"  r="9"  fill="#FFFFFF"/>
-                    <circle cx="132" cy="100" r="9"  fill="#FFFFFF"/>
-                    <circle cx="100" cy="132" r="9"  fill="#FFFFFF"/>
-                    <circle cx="68"  cy="100" r="9"  fill="#FFFFFF"/>
-                    <circle cx="100" cy="40"  r="6"  fill="#FFFFFF"/>
-                    <circle cx="160" cy="100" r="6"  fill="#FFFFFF"/>
-                    <circle cx="100" cy="160" r="6"  fill="#FFFFFF"/>
-                    <circle cx="40"  cy="100" r="6"  fill="#FFFFFF"/>
-                    <circle cx="100" cy="18"  r="4"  fill="#FFFFFF"/>
-                    <circle cx="182" cy="100" r="4"  fill="#FFFFFF"/>
-                    <circle cx="100" cy="182" r="4"  fill="#FFFFFF"/>
-                    <circle cx="18"  cy="100" r="4"  fill="#FFFFFF"/>
-                  </svg>
-                </div>
-                <h3>The Hearth Floor</h3>
-                <div class="status-tag">Arriving with v11</div>
-                <p>Constant-product on-chain pools govern <span class="heat-glyph" aria-label="HEAT">ΗΞΔŦ</span> mint pricing via live TWAP. Fuego users own their own liquidity; protocol-held reserves stand behind them as a backstop. An oracle-free mechanism anchored entirely to XFG sound money.</p>
-                <div class="eco-detail"><span>TWAP Pricing</span><span>User-Owned</span><span>Oracle-free</span></div>
-              </article>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- 5: ACCRUAL -->
-      <div class="page-section" data-section="accrual">
-        <section class="scene section section-dark" id="accrual" aria-labelledby="accrual-title">
-          <div class="section-atmos" data-depth="1" aria-hidden="true"></div>
-          <div class="container">
-            <div class="section-label">Financial Flywheel</div>
-            <h2 id="accrual-title">Accrual.</h2>
-            <div class="eco-grid two-cols">
-              <article class="eco-card eco-cd" data-reveal>
-                <div class="eco-tag">Variable-Rate &mdash; Rolling-Term</div>
-                <div class="card-icon" aria-hidden="true">
-                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="16" rx="2"/>
-                    <path d="M3 10h18"/><path d="M7 14h.01"/><path d="M11 14h.01"/><path d="M15 14h.01"/>
-                    <path d="M7 18h.01"/><path d="M11 18h.01"/><path d="M15 18h.01"/>
-                  </svg>
-                </div>
-                <h3><span class="heat-glyph" aria-label="HEAT">ΗΞΔŦ</span> Certificates of Deposit</h3>
-                <div class="status-tag">Arriving with v12</div>
-                <p>Term-locked Certificates of Deposit denominated in <span class="heat-glyph" aria-label="HEAT">ΗΞΔŦ</span>. Reserve your holdings and earn real accrual through Fuego's financial flywheel — protocol revenue from Private Exchange activity and Hearth fees. Your <span class="heat-glyph" aria-label="HEAT">ΗΞΔŦ</span> value remains stable to its inception rate, providing the economic environment for genuine wealth building.</p>
-                <div class="eco-detail"><span>Term-locked</span><span>Real Accrual</span><span>Certificates of Deposit</span></div>
-              </article>
-              <article class="eco-card eco-hearth" data-reveal>
-                <div class="eco-tag">Liquidity</div>
-                <div class="card-icon" aria-hidden="true">
-                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2c-2.5 4-4 6.5-4 9a4 4 0 0 0 8 0c0-2.5-1.5-5-4-9z"/><path d="M12 12c-1 1.5-1.5 2.5-1.5 3.5a1.5 1.5 0 0 0 3 0c0-1-.5-2-1.5-3.5z"/><path d="M8 21h8"/>
-                  </svg>
-                </div>
-                <h3>The Hearth Floor</h3>
-                <div class="status-tag">Arriving with v11</div>
-                <p>User-owned liquidity pools with automated market making. Fuego users own their own liquidity; protocol-held reserves stand behind them as a backstop — private asset markets for permissionless price discovery.</p>
-                <div class="eco-detail"><span>Constant Product</span><span>Automated Market Making</span><span>User-Owned</span></div>
-              </article>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- 6: SPECS -->
-      <div class="page-section" data-section="specs">
-        <section class="scene section" id="specs" aria-labelledby="specs-title">
-          <div class="section-atmos" data-depth="1" aria-hidden="true"></div>
-          <div class="container">
-            <div class="section-label">Technical Specifications</div>
-            <h2 id="specs-title">The numbers.</h2>
-            <p class="section-sub">These are the parameters the network runs on. The source is one click away.</p>
-            <table class="specs-table" data-reveal>
-              <caption class="visually-hidden">Fuego (XFG) technical specifications</caption>
-              <tbody>
-                <tr><th scope="row">Symbol(s)</th><td>₲ &nbsp;|&nbsp; XFG</td></tr>
-                <tr><th scope="row">Max Supply</th><td>8,000,008 XFG</td></tr>
-                <tr><th scope="row">Decimals</th><td>7</td></tr>
-                <tr><th scope="row">Block Time</th><td>480 secs</td></tr>
-                <tr><th scope="row">Privacy</th><td>CryptoNote; Ring Signatures</td></tr>
-                <tr><th scope="row">PoW Algorithm</th><td>CN/UPX2</td></tr>
-                <tr><th scope="row">Decoy Mixin</th><td>dynamixin 32 | 16 | 8</td></tr>
-                <tr><th scope="row">Premine</th><td>None</td></tr>
-                <tr><th scope="row">ICO / Tax</th><td>None</td></tr>
-                <tr><th scope="row">Launch</th><td>Public — PoW from block 0</td></tr>
-                <tr><th scope="row">P2P Port</th><td>10808</td></tr>
-                <tr><th scope="row">RPC Port</th><td>18180</td></tr>
-                <tr><th scope="row">Source</th><td><a href="https://github.com/usexfg/fuego-suite" target="_blank" rel="noopener">usexfg/fuego-suite</a></td></tr>
-              </tbody>
-            </table>
-            <p class="table-foot"><a class="inline-link" href="/answers.html">Answers, plainly</a></p>
-          </div>
-        </section>
-      </div>
-
-      <!-- 7: R&D -->
-      <div class="page-section" data-section="rd">
-        <section class="scene section section-dark" id="rd" aria-labelledby="rd-title">
-          <div class="section-atmos" data-depth="1" aria-hidden="true"></div>
-          <div class="container">
-            <h2 class="rd-section-headline" id="rd-title" data-reveal>Guarding the Shield <br />that Guards the Realms of Men</h2>
-
-            <div class="marquee-container">
-              <div class="marquee-line"><div><span>Privacy is the final threshold</span><span>Privacy is the final threshold</span></div></div>
-              <div class="marquee-line"><div><span>behind which every God-given freedom stands.</span><span>behind which every God-given freedom stands.</span></div></div>
-              <div class="marquee-line"><div><span>Lose it, and they all fall.</span><span>Lose it, and they all fall.</span></div></div>
-              <div class="marquee-line"><div><span>We build Fuego to hold that line.</span><span>We build Fuego to hold that line.</span></div></div>
-              <div class="marquee-line"><div><span>The 8P approach to R&amp;D is the mechanism:</span><span>The 8P approach to R&amp;D is the mechanism:</span></div></div>
-              <div class="marquee-line"><div><span>Preserve Pillars of Privacy Plus P2P Purchasing Power.</span><span>Preserve Pillars of Privacy Plus P2P Purchasing Power.</span></div></div>
-              <div class="marquee-line"><div><span>Not a slogan - a vow, that every commit to code</span><span>Not a slogan - a vow, that every commit to code</span></div></div>
-              <div class="marquee-line"><div><span>shall pertain to these pillars.</span><span>shall pertain to at least one of those pillars.</span></div></div>
-            </div>
-
-            <div class="rd-grid">
-              <div class="rd-column" data-reveal>
-                <h3>Purchasing Power</h3>
-                <div class="rd-item"><h4>The Hearth Floor</h4><p>User-owned liquidity pools with automated market making. Fuego user owned liquidity; protocol-held reserves stand behind them as a backstop.</p></div>
-                <div class="rd-item"><h4>Private Certificates of Deposit</h4><p>Term-locked CDs using cryptographic commitments. Real accrual from protocol revenue — Private Exchange activity and Hearth fees.</p></div>
-                <div class="rd-item"><h4><span class="heat-glyph" aria-label="HEAT">ΗΞΔŦ</span> Flatcoin</h4><p>An FCI-pegged flatcoin preserving purchasing power. Minted via one-way XFG burn, priced at the live Hearth TWAP.</p></div>
-                <div class="rd-item"><h4>deXFG Private Exchange </h4><p>Peer-to-peer cross-chain exchange makes CEX delistings irrelevant. Enter and exit Fuego's economy without bridges.</p></div>
-              </div>
-              <div class="rd-column" data-reveal>
-                <h3>Privacy</h3>
-                <div class="rd-item"><h4>Dynamic Mixin</h4><p>Ring signatures with dynamic decoy counts (min 8 | 16 | 32 max). Each transaction mixes with a changing decoy set.</p></div>
-                <div class="rd-item"><h4>Stealth Sub-Addresses</h4><p>One-time subaddresses for every transaction. Receive funds at a fresh address each time without linking your master address.</p></div>
-                <div class="rd-item"><h4>Adaptor Signatures</h4><p>Privacy-preserving cross-chain exchange. Unlike HTLCs, adaptor signatures publish no revealing hashes on-chain.</p></div>
-                <div class="rd-item"><h4>Dandelion++</h4><p>Network-level privacy that obfuscates the originating IP of a transaction, preventing geographic or network-based analysis.</p></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <footer>
-          <div class="container footer-inner">
-            <div class="footer-left">
-              
-              <span>FUEGO</span>
-            </div>
-            <div class="footer-links">
-              <a href="https://github.com/usexfg" target="_blank" rel="noopener">GitHub</a>
-          <a href="#heat" class="nav-heat">ΗΞΔŦ</a>
-              <a href="https://discord.gg/VnASAJc" target="_blank" rel="noopener">Discord</a>
-              <a href="http://explorer.usexfg.org/" target="_blank" rel="noopener">Explorer</a>
-              <a href="https://bitcointalk.org/index.php?topic=2712001" target="_blank" rel="noopener">Bitcointalk</a>
-              <a href="https://twitter.com/usexfg" target="_blank" rel="noopener">𝕏</a>
-              <a href="/answers.html">Answers</a>
-              <a href="https://docs.usexfg.org/" target="_blank" rel="noopener">Docs</a>
-            </div>
-            <div class="brand-family" id="brandFamily" tabindex="0" aria-label="Brand family">
-              <span class="bf-card current"><b>Masterbrand</b><span class="bf-status">This site — reference</span></span>
-              <span class="bf-card"><b>Quiet Ledger</b><span class="bf-status">In development</span></span>
-              <span class="bf-card"><b>Meridian</b><span class="bf-status">In development</span></span>
-              <span class="bf-card"><b>Fieldwork</b><span class="bf-status">In development</span></span>
-              <span class="bf-card"><b>Machine Trust</b><span class="bf-status">In development</span></span>
-              <span class="bf-card"><b>Private Bureau</b><span class="bf-status">In development</span></span>
-              <span class="bf-card"><b>DIGM</b><span class="bf-status">Separate brand system</span></span>
-              <span class="bf-card"><b>Community</b><span class="bf-status">Open slots</span></span>
-            </div>
-            <div class="footer-right">
-              <span class="mono">₲ 8,000,008</span>
-            </div>
-          </div>
-        </footer>
-
-      </div>
-    </main><!-- /page-wrapper -->
-
-    <script src="js/three-scene.js?v=13"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-    <script>
-      (function () {
-        'use strict';
-
-        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var mqPager = window.matchMedia('(min-width: 861px) and (pointer: fine)');
-        var sections = Array.prototype.slice.call(document.querySelectorAll('.page-section'));
-        var dotsContainer = document.getElementById('pageDots');
-        var current = 0;
-        var transitioning = false;
-        var cooldown = 750;
-
-        function pagerOn() { return mqPager.matches; }
-
-        /* --- Page dots (pager only; hidden by CSS elsewhere) --- */
-        sections.forEach(function (_, i) {
-          var dot = document.createElement('button');
-          dot.className = 'page-dot' + (i === 0 ? ' active' : '');
-          dot.setAttribute('aria-label', 'Go to section ' + (i + 1));
-          dot.addEventListener('click', function () { goTo(i); });
-          dotsContainer.appendChild(dot);
-        });
-
-        function revealIn(root) {
-          Array.prototype.forEach.call(
-            (root || document).querySelectorAll('[data-reveal]'),
-            function (el) { el.classList.add('in-view'); }
-          );
-        }
-
-        function sectionIndexFor(hash) {
-          for (var i = 0; i < sections.length; i++) {
-            if (sections[i].dataset.section === hash || sections[i].querySelector('#' + hash)) return i;
-          }
-          return -1;
-        }
-
-        function goTo(index) {
-          if (!pagerOn() || transitioning || index === current || index < 0 || index >= sections.length) return;
-          transitioning = true;
-          sections[current].classList.remove('active');
-          sections[index].classList.add('active');
-          sections[index].scrollTop = 0;
-          var dots = dotsContainer.querySelectorAll('.page-dot');
-          dots[current].classList.remove('active');
-          dots[index].classList.add('active');
-          current = index;
-          revealIn(sections[index]);
-          var id = sections[index].dataset.section;
-          if (location.hash.slice(1) !== id) {
-            history.replaceState(null, '', '#' + id);
-          }
-          setTimeout(function () { transitioning = false; }, cooldown);
-        }
-
-        /* Deep link on load — pager mode starts on the linked section */
-        if (pagerOn()) {
-          var hash = location.hash.slice(1);
-          var start = hash ? sectionIndexFor(hash) : 0;
-          if (start > 0) {
-            sections[0].classList.remove('active');
-            sections[start].classList.add('active');
-            dotsContainer.querySelectorAll('.page-dot')[0].classList.remove('active');
-            dotsContainer.querySelectorAll('.page-dot')[start].classList.add('active');
-            current = start;
-          }
-          revealIn(sections[current]);
-        }
-
-        /* --- Wheel — desktop pager only; native scroll otherwise --- */
-        var accumulated = 0;
-        var wheelThreshold = 55;
-        var wheelTimer;
-
-        document.addEventListener('wheel', function (e) {
-          if (!pagerOn()) return;
-          var sec = sections[current];
-          var atTop    = sec.scrollTop <= 0;
-          var atBottom = sec.scrollTop + sec.clientHeight >= sec.scrollHeight - 2;
-          if (e.deltaY < 0 && !atTop)    return;
-          if (e.deltaY > 0 && !atBottom) return;
-          e.preventDefault();
-          accumulated += e.deltaY;
-          clearTimeout(wheelTimer);
-          wheelTimer = setTimeout(function () { accumulated = 0; }, 200);
-          if (Math.abs(accumulated) >= wheelThreshold) {
-            if (accumulated > 0) goTo(current + 1);
-            else                 goTo(current - 1);
-            accumulated = 0;
-          }
-        }, { passive: false });
-
-        /* --- Touch — pager only; native scroll otherwise --- */
-        var touchStartY = 0;
-        document.addEventListener('touchstart', function (e) {
-          touchStartY = e.touches[0].clientY;
-        }, { passive: true });
-        document.addEventListener('touchend', function (e) {
-          if (!pagerOn()) return;
-          var diff = touchStartY - e.changedTouches[0].clientY;
-          if (Math.abs(diff) > 50) {
-            if (diff > 0) goTo(current + 1);
-            else          goTo(current - 1);
-          }
-        }, { passive: true });
-
-        /* --- Keyboard — pager only; native scroll handles the rest --- */
-        document.addEventListener('keydown', function (e) {
-          if (!pagerOn()) return;
-          if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); goTo(current + 1); }
-          if (e.key === 'ArrowUp'   || e.key === 'PageUp')   { e.preventDefault(); goTo(current - 1); }
-          if (e.key === 'Home') { e.preventDefault(); goTo(0); }
-          if (e.key === 'End')  { e.preventDefault(); goTo(sections.length - 1); }
-        });
-
-        /* --- Anchors: pager jumps by index; native mode uses browser scroll --- */
-        document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-          a.addEventListener('click', function (e) {
-            document.querySelector('.nav-links').classList.remove('open');
-            document.querySelector('.nav-toggle').classList.remove('open');
-            if (!pagerOn()) return;
-            e.preventDefault();
-            var hash = a.getAttribute('href').slice(1);
-            var idx = hash ? sectionIndexFor(hash) : 0;
-            goTo(idx >= 0 ? idx : 0);
-          });
-        });
-
-        document.querySelector('.nav-toggle').addEventListener('click', function () {
-          var open = document.querySelector('.nav-links').classList.toggle('open');
-          this.classList.toggle('open', open);
-          this.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-
-        /* --- Reveal-on-scroll: native mode via IntersectionObserver --- */
-        if (!pagerOn() && 'IntersectionObserver' in window && !reduceMotion) {
-          var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (en) {
-              if (en.isIntersecting) {
-                en.target.classList.add('in-view');
-                io.unobserve(en.target);
-              }
-            });
-          }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-          document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
-        } else {
-          revealIn(document);
-        }
-
-        /* --- 2.5D depth: pointer parallax (x) + scroll drift (y, native mode) --- */
-        if (window.gsap && !reduceMotion) {
-          var depthLayers = Array.prototype.filter.call(
-            document.querySelectorAll('[data-depth]'),
-            function (el) {
-              var d = +el.getAttribute('data-depth');
-              return el.id !== 'three-canvas' && d >= 1 && d <= 3;
-            }
-          );
-
-          var movers = depthLayers.map(function (el) {
-            var d = +el.getAttribute('data-depth');
-            var strength = (4 - d) * 3; /* deeper planes drift more against the pointer */
-            return { el: el, xTo: gsap.quickTo(el, 'x', { duration: 1.1, ease: 'power3.out' }), s: strength };
-          });
-
-          window.addEventListener('mousemove', function (e) {
-            var nx = (e.clientX / window.innerWidth - 0.5) * 2;
-            movers.forEach(function (m) { m.xTo(nx * m.s); });
-          }, { passive: true });
-
-          if (window.ScrollTrigger && !pagerOn()) {
-            gsap.registerPlugin(ScrollTrigger);
-            var speeds = { 1: 0.25, 2: 0.5, 3: 0.8 }; /* depth-system.md parallax ratios */
-            depthLayers.forEach(function (el) {
-              var amp = (1 - speeds[+el.getAttribute('data-depth')]) * 80;
-              var trigger = el.closest('section') || el;
-              gsap.fromTo(el, { y: -amp }, {
-                y: amp,
-                ease: 'none',
-                scrollTrigger: { trigger: trigger, start: 'top bottom', end: 'bottom top', scrub: 0.6 }
-              });
-            });
-          }
-        }
-
-        /* --- Cross the pager breakpoint (resize) — reload into the new mode --- */
-        function onModeChange() { window.location.reload(); }
-        if (mqPager.addEventListener) mqPager.addEventListener('change', onModeChange);
-        else if (mqPager.addListener) mqPager.addListener(onModeChange);
-      })();
-
-      function initMarquees() {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        document.querySelectorAll('.marquee-line').forEach(function (line) {
-          var inner = line.querySelector('div');
-          var spans = inner.querySelectorAll('span');
-          if (spans.length < 2) return;
-          var textW = spans[0].offsetWidth;
-          inner.appendChild(spans[0].cloneNode(true));
-          inner.appendChild(spans[1].cloneNode(true));
-          inner.style.willChange = 'transform';
-          var pos = 0;
-          var pxPerSec = 28;
-          var isEven = Array.from(line.parentNode.children).indexOf(line) % 2 === 1;
-          if (isEven) pxPerSec = -pxPerSec;
-          var last = performance.now();
-          function tick(now) {
-            var dt = (now - last) / 1000;
-            last = now;
-            pos += pxPerSec * dt;
-            if (pos >= textW)  pos -= textW;
-            if (pos <= -textW) pos += textW;
-            inner.style.transform = 'translateX(' + (-pos) + 'px)';
-            requestAnimationFrame(tick);
-          }
-          requestAnimationFrame(tick);
-        });
-      }
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(initMarquees);
-      } else {
-        window.addEventListener('load', initMarquees);
-      }
-    </script>
-    <script src="js/masterbrand-motion.js?v=1"></script>
-    <script src="js/orbits.js?v=17"></script>
-    <script src="js/hearth.js?v=12"></script>
-  </body>
+</div>
+</body>
 </html>
