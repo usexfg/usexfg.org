@@ -6,7 +6,7 @@
     <title>Fuego — Reference Implementation</title>
     <meta name="description" content="Fuego (XFG): private blockchain network. Reference implementation. Ring signatures, fixed supply of 8,000,008, zero premine." />
     <meta name="theme-color" content="#000000" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='700' fill='%23fff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='36' font-weight='700' fill='%23fff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E" />
     <meta name="apple-mobile-web-app-title" content="Fuego" />
 
     <!-- Typography: Cormorant Garamond (display) + Golos Text (body) + IBM Plex Mono -->
@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=EB+Garamond:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet" />
     <script>document.documentElement.classList.add('js');</script>
     <!-- Bump the ?v= number after editing style.css, or browsers will serve the cached copy. -->
-    <link rel="stylesheet" href="style.css?v=25" />
+    <link rel="stylesheet" href="style.css?v=26" />
 
     <!-- Motion kill-switch (mirrored in style.css) -->
     <style>
@@ -156,8 +156,8 @@
             your purchasing power. No Federal Reserve. No premine. No permission required.
             </p>
             <div class="hero-actions">
-              <a href="https://github.com/usexfg/fuego-suite/releases" class="btn btn-primary" target="_blank" rel="noopener">Download wallet</a>
-              <a href="https://github.com/usexfg/fuego-suite" class="btn btn-ghost" target="_blank" rel="noopener">Source code</a>
+              <a href="https://github.com/usexfg/fuego-suite/releases" class="btn btn-primary" target="_blank" rel="noopener">Download wallet<span class="btn-in" aria-hidden="true">↗</span></a>
+              <a href="https://github.com/usexfg/fuego-suite" class="btn btn-ghost" target="_blank" rel="noopener">Source code<span class="btn-in" aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div class="hero-stats">
@@ -522,11 +522,15 @@
               <a href="/answers.html">Answers</a>
               <a href="https://docs.usexfg.org/" target="_blank" rel="noopener">Docs</a>
             </div>
-            <div class="brand-family" aria-label="Brand family">
-              <span><b>Masterbrand</b> — this site, reference</span>
-              <span>Quiet Ledger · Meridian · Fieldwork · Machine Trust · Private Bureau — in development</span>
-              <span>DIGM — separate brand system</span>
-              <span>Community — open slots</span>
+            <div class="brand-family" id="brandFamily" tabindex="0" aria-label="Brand family">
+              <span class="bf-card current"><b>Masterbrand</b><span class="bf-status">This site — reference</span></span>
+              <span class="bf-card"><b>Quiet Ledger</b><span class="bf-status">In development</span></span>
+              <span class="bf-card"><b>Meridian</b><span class="bf-status">In development</span></span>
+              <span class="bf-card"><b>Fieldwork</b><span class="bf-status">In development</span></span>
+              <span class="bf-card"><b>Machine Trust</b><span class="bf-status">In development</span></span>
+              <span class="bf-card"><b>Private Bureau</b><span class="bf-status">In development</span></span>
+              <span class="bf-card"><b>DIGM</b><span class="bf-status">Separate brand system</span></span>
+              <span class="bf-card"><b>Community</b><span class="bf-status">Open slots</span></span>
             </div>
             <div class="footer-right">
               <span class="mono">₲ 8,000,008</span>
@@ -765,6 +769,7 @@
         window.addEventListener('load', initMarquees);
       }
     </script>
+    <script src="js/masterbrand-motion.js?v=1"></script>
     <script src="js/orbits.js?v=17"></script>
     <script src="js/hearth.js?v=12"></script>
   </body>

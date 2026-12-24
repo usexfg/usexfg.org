@@ -1509,9 +1509,15 @@ footer {
   .hero-stats    { animation-delay: 0.78s; }
 
   @keyframes mFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(32px);
+      filter: blur(6px);
+    }
     to {
       opacity: 1;
       transform: translateY(0);
+      filter: blur(0);
     }
   }
 }
@@ -1727,3 +1733,161 @@ html.js [data-reveal]:nth-child(4) { transition-delay: 0.24s; }
   border-top: 1px solid #262626;
 }
 .brand-family b { color: #FFFFFF; font-weight: 500; }
+
+/* ============================================================
+   MASTERBRAND — MOTION & DETAIL LAYER
+   Weighting: Jakub primary (production polish, blur-resolve
+   entrances), Jhey selective (scroll-driven drift, snap rail),
+   Emil frequency gate (nav/buttons fast, sections monumental).
+   B&W only. Transform/opacity/filter only. Reduced-motion safe.
+   ============================================================ */
+:root { --ease-heavy: cubic-bezier(0.32, 0.72, 0, 1); }
+
+html { scrollbar-width: thin; scrollbar-color: #333333 #000000; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #000000; }
+::-webkit-scrollbar-thumb { background: #2E2E2E; border: 3px solid #000000; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #4A4A4A; }
+
+body::after { z-index: 90; }
+
+h1, h2, h3, h4 { text-wrap: balance; font-feature-settings: "kern" 1, "liga" 1; }
+.stat-value { font-variant-numeric: tabular-nums; }
+
+::selection { background: #FFFFFF; color: #000000; }
+
+/* Monumental pager transitions: heavy enter, subtler exit offset */
+@media (min-width: 861px) and (pointer: fine) {
+  html.home-page .page-section {
+    transform: translateY(14px);
+    transition: opacity 950ms var(--ease-heavy), transform 950ms var(--ease-heavy);
+  }
+  html.home-page .page-section.active { transform: translateY(0); }
+}
+
+/* Reveals: opacity + translate + blur resolve, one system */
+html.js [data-reveal] {
+  transform: translateY(28px);
+  filter: blur(5px);
+  transition: opacity 1050ms var(--ease-heavy), transform 1050ms var(--ease-heavy), filter 1050ms var(--ease-heavy);
+}
+html.js [data-reveal].in-view { transform: translateY(0); filter: blur(0); }
+
+/* Hero entrance: heavier, blur resolves. Base stays visible;
+   backwards fill applies the hidden start during delays, so a
+   stalled animation can never blank the hero. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-eyebrow, .hero h1, .hero-sub, .hero-actions, .hero-stats {
+    opacity: 1;
+    transform: none;
+    animation-duration: 1.2s;
+    animation-timing-function: var(--ease-heavy);
+    animation-fill-mode: backwards;
+  }
+}
+
+/* Buttons: fast gate, press feedback, button-in-button */
+.btn {
+  transition: transform 200ms var(--ease-heavy), background-color 250ms var(--ease-heavy),
+    color 250ms var(--ease-heavy), border-color 250ms var(--ease-heavy), filter 250ms var(--ease-heavy);
+}
+.btn:has(.btn-in) { padding-right: 10px; }
+.btn:active { transform: scale(0.97); }
+.btn-primary:hover { box-shadow: none; }
+.btn-in {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; margin-left: 10px; border-radius: 50%;
+  font-size: 11px; line-height: 1;
+  transition: transform 200ms var(--ease-heavy), background-color 250ms var(--ease-heavy), color 250ms var(--ease-heavy), border-color 250ms var(--ease-heavy);
+}
+.btn-primary .btn-in { background: rgba(0, 0, 0, 0.14); color: #000000; }
+.btn-ghost .btn-in { border: 1px solid rgba(255, 255, 255, 0.28); color: #FFFFFF; background: transparent; }
+.btn:hover .btn-in { transform: translate(2px, -2px) scale(1.06); }
+
+/* Nav underline grow (transform only) */
+.nav-links a { position: relative; }
+.nav-links a::after {
+  content: ''; position: absolute; left: 0; bottom: -5px; width: 100%; height: 1px;
+  background: #FFFFFF; transform: scaleX(0); transform-origin: 100% 50%;
+  transition: transform 320ms var(--ease-heavy);
+}
+.nav-links a:hover::after, .nav-links a:focus-visible::after {
+  transform: scaleX(1); transform-origin: 0 50%;
+}
+
+/* Page dots: no glow */
+.page-dot { transition: transform 300ms var(--ease-heavy), background-color 300ms var(--ease-heavy); }
+.page-dot.active { box-shadow: none; }
+
+/* No halos anywhere: depth comes from hairlines and offset, not glow */
+.xfg-galaxy-core, .xfg-galaxy-core:hover,
+.orbit-node-upright:hover, .eco-card:hover { box-shadow: none; }
+
+/* Macro whitespace */
+.section { padding: clamp(140px, 20vh, 220px) 0; }
+@media (max-width: 900px) { .section { padding: 104px 0; } }
+
+/* Galaxy imagery stays monochrome */
+.xfg-galaxy-wrapper img, .orbit-node-upright img { filter: grayscale(1) contrast(1.08); }
+
+/* Brand family: Apple-style horizontal snap rail, drag to scroll */
+.brand-family {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+  padding: 18px 2px 8px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000000 3%, #000000 97%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000000 3%, #000000 97%, transparent);
+}
+.brand-family::-webkit-scrollbar { display: none; }
+.brand-family.dragging { cursor: grabbing; scroll-snap-type: none; }
+.bf-card {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+  min-width: 196px;
+  display: flex; flex-direction: column; gap: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background: #0D0D0D;
+  padding: 16px 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+  color: #C6C6C6;
+  transition: border-color 250ms var(--ease-heavy), background-color 250ms var(--ease-heavy),
+    color 250ms var(--ease-heavy), transform 250ms var(--ease-heavy);
+}
+.bf-card b { color: #FFFFFF; font-weight: 500; font-size: 11px; }
+.bf-card .bf-status { color: #8F8F8F; text-transform: none; letter-spacing: .02em; font-size: 11px; }
+.bf-card.current { background: #FFFFFF; border-color: #FFFFFF; }
+.bf-card.current b { color: #000000; }
+.bf-card.current .bf-status { color: #4A4A4A; }
+@media (hover: hover) {
+  .bf-card:hover { border-color: rgba(255, 255, 255, 0.4); transform: translateY(-2px); }
+  .bf-card.current:hover { transform: none; }
+}
+
+/* Scroll-driven hero drift, native scroll only (pager sections own desktop) */
+@media (prefers-reduced-motion: no-preference) and (max-width: 860px) {
+  @supports (animation-timeline: scroll()) {
+    .hero-content {
+      animation: hero-drift linear both;
+      animation-timeline: scroll(nearest block);
+      animation-range: 0% 55%;
+    }
+    @keyframes hero-drift {
+      from { transform: translateY(0) scale(1); opacity: 1; }
+      to { transform: translateY(-36px) scale(0.96); opacity: 0.45; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-family { cursor: auto; -webkit-mask-image: none; mask-image: none; }
+  .hero-content { animation: none !important; }
+  .btn-in { transition: none; }
+}
